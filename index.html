@@ -1489,20 +1489,78 @@
       src.start(now);
     }
 
+    function playBell() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const base = 1174.66;
+      const partials = [
+        { ratio: 1.0,  gain: 0.28, decay: 1.25 },
+        { ratio: 2.0,  gain: 0.16, decay: 0.85 },
+        { ratio: 2.76, gain: 0.14, decay: 0.55 },
+        { ratio: 4.07, gain: 0.08, decay: 0.32 },
+        { ratio: 5.40, gain: 0.05, decay: 0.18 }
+      ];
+      partials.forEach(p => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(base * p.ratio, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(p.gain, now + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + p.decay);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + p.decay + 0.03);
+      });
+    }
+
+    function playBuzzer(duration) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const dur = duration || 0.52;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(680, now);
+      filter.Q.setValueAtTime(1.1, now);
+
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.001, now);
+      master.gain.linearRampToValueAtTime(0.32, now + 0.012);
+      master.gain.setValueAtTime(0.30, now + dur - 0.05);
+      master.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+      filter.connect(master);
+      master.connect(ctx.destination);
+
+      const freqs = [
+        { f: 92,  t: "sawtooth", g: 0.35 },
+        { f: 98,  t: "square",   g: 0.28 },
+        { f: 141, t: "sawtooth", g: 0.22 },
+        { f: 147, t: "square",   g: 0.18 }
+      ];
+      freqs.forEach(item => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = item.t;
+        osc.frequency.setValueAtTime(item.f, now);
+        g.gain.setValueAtTime(item.g, now);
+        osc.connect(g);
+        g.connect(filter);
+        osc.start(now);
+        osc.stop(now + dur + 0.03);
+      });
+    }
+
     function playLocalSound(name) {
       if (!soundEnabled) return;
       if (name === "ding") {
-        // Classic bright "Survey Says!" bell chime
-        playOsc(783.99, 0, 0.14, "sine", 0.22);
-        playOsc(1046.5, 0.07, 0.26, "triangle", 0.24);
-        playOsc(1567.98, 0.13, 0.34, "sine", 0.14);
+        playBell();
       } else if (name === "strike") {
-        // Classic harsh Family Feud wrong-answer buzzer ("ERRR!")
-        playOsc(118, 0, 0.52, "sawtooth", 0.24);
-        playOsc(124, 0, 0.52, "square", 0.18);
-        playOsc(178, 0, 0.48, "sawtooth", 0.12);
+        playBuzzer(0.55);
       } else if (name === "duplicate") {
-        // Fast Money "UH-UH!" double buzz
         playOsc(155, 0, 0.16, "sawtooth", 0.2);
         playOsc(163, 0, 0.16, "square", 0.14);
         playOsc(132, 0.21, 0.24, "sawtooth", 0.22);
@@ -1514,8 +1572,7 @@
         playOsc(880, 0, 0.12, "triangle", 0.2);
         playOsc(1174.66, 0.06, 0.18, "sine", 0.18);
       } else if (name === "fmZero") {
-        playOsc(140, 0, 0.34, "sawtooth", 0.18);
-        playOsc(146, 0, 0.34, "square", 0.12);
+        playBuzzer(0.38);
       } else if (name === "timesUp") {
         playOsc(220, 0, 0.65, "sawtooth", 0.2);
         playOsc(229, 0, 0.65, "square", 0.14);
