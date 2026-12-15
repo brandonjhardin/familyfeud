@@ -1489,69 +1489,14 @@
       src.start(now);
     }
 
-    function playBell() {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      const base = 1174.66;
-      const partials = [
-        { ratio: 1.0,  gain: 0.28, decay: 1.25 },
-        { ratio: 2.0,  gain: 0.16, decay: 0.85 },
-        { ratio: 2.76, gain: 0.14, decay: 0.55 },
-        { ratio: 4.07, gain: 0.08, decay: 0.32 },
-        { ratio: 5.40, gain: 0.05, decay: 0.18 }
-      ];
-      partials.forEach(p => {
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(base * p.ratio, now);
-        g.gain.setValueAtTime(0.0001, now);
-        g.gain.linearRampToValueAtTime(p.gain, now + 0.004);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + p.decay);
-        osc.connect(g);
-        g.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + p.decay + 0.03);
-      });
+     function playBell() {
+      const a = new Audio("family-feud-good-answer.mp3");
+      a.play().catch(() => {});
     }
 
-    function playBuzzer(duration) {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      const dur = duration || 0.52;
-      const filter = ctx.createBiquadFilter();
-      filter.type = "bandpass";
-      filter.frequency.setValueAtTime(680, now);
-      filter.Q.setValueAtTime(1.1, now);
-
-      const master = ctx.createGain();
-      master.gain.setValueAtTime(0.001, now);
-      master.gain.linearRampToValueAtTime(0.32, now + 0.012);
-      master.gain.setValueAtTime(0.30, now + dur - 0.05);
-      master.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
-      filter.connect(master);
-      master.connect(ctx.destination);
-
-      const freqs = [
-        { f: 92,  t: "sawtooth", g: 0.35 },
-        { f: 98,  t: "square",   g: 0.28 },
-        { f: 141, t: "sawtooth", g: 0.22 },
-        { f: 147, t: "square",   g: 0.18 }
-      ];
-      freqs.forEach(item => {
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = item.t;
-        osc.frequency.setValueAtTime(item.f, now);
-        g.gain.setValueAtTime(item.g, now);
-        osc.connect(g);
-        g.connect(filter);
-        osc.start(now);
-        osc.stop(now + dur + 0.03);
-      });
+    function playBuzzer() {
+      const a = new Audio("family-feud-wrong-answer-buzzer.mp3");
+      a.play().catch(() => {});
     }
 
     function playLocalSound(name) {
