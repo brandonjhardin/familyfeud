@@ -1,0 +1,86 @@
+Type,RoundNum,Multiplier,Question,Answer,Points
+Main,1,1,Name something that can go wrong during a live performance.,Microphone / Audio Feedback,29
+Main,1,1,Name something that can go wrong during a live performance.,Forgetting Lyrics / Notes,24
+Main,1,1,Name something that can go wrong during a live performance.,Broken String / Bad Reed,19
+Main,1,1,Name something that can go wrong during a live performance.,Sheet Music Blows Away / Falls,13
+Main,1,1,Name something that can go wrong during a live performance.,Out of Tune,9
+Main,1,1,Name something that can go wrong during a live performance.,Power / Tech Failure,6
+Main,2,1,Name something a musician keeps in their instrument case or gig bag.,Extra Strings / Reeds,28
+Main,2,1,Name something a musician keeps in their instrument case or gig bag.,Tuner,23
+Main,2,1,Name something a musician keeps in their instrument case or gig bag.,Valve Oil / Rosin / Cork Grease,19
+Main,2,1,Name something a musician keeps in their instrument case or gig bag.,Cables / Picks,14
+Main,2,1,Name something a musician keeps in their instrument case or gig bag.,Cleaning Cloth,10
+Main,2,1,Name something a musician keeps in their instrument case or gig bag.,Pencils / Business Cards,6
+Main,3,2,Name a song cover bands get requested to play way too often.,Sweet Caroline,27
+Main,3,2,Name a song cover bands get requested to play way too often.,Free Bird,23
+Main,3,2,Name a song cover bands get requested to play way too often.,Don't Stop Believin',19
+Main,3,2,Name a song cover bands get requested to play way too often.,Wonderwall,14
+Main,3,2,Name a song cover bands get requested to play way too often.,Wagon Wheel,10
+Main,3,2,Name a song cover bands get requested to play way too often.,Uptown Funk / Sweet Home Alabama,7
+Main,4,3,Name something musicians always complain about at a gig.,Sound / Monitor Mix,31
+Main,4,3,Name something musicians always complain about at a gig.,Pay / Exposure,24
+Main,4,3,Name something musicians always complain about at a gig.,Load-In / Parking / Stairs,19
+Main,4,3,Name something musicians always complain about at a gig.,Drummer Playing Too Loud,12
+Main,4,3,Name something musicians always complain about at a gig.,Cramped Stage Space,9
+Main,4,3,Name something musicians always complain about at a gig.,Late Start Time,5
+Main,5,1,Name something a sound engineer says during soundcheck.,"Check One, Two",38
+Main,5,1,Name something a sound engineer says during soundcheck.,Turn Down Your Amp,23
+Main,5,1,Name something a sound engineer says during soundcheck.,Play Something Together,16
+Main,5,1,Name something a sound engineer says during soundcheck.,Need More in the Monitors?,13
+Main,5,1,Name something a sound engineer says during soundcheck.,Don't Tap the Mic,6
+Main,5,1,Name something a sound engineer says during soundcheck.,We'll Fix It in the Mix,4
+Main,6,1,Name an instrument that is a pain to haul up a flight of stairs.,Piano / Heavy Keyboard,34
+Main,6,1,Name an instrument that is a pain to haul up a flight of stairs.,Drum Kit,26
+Main,6,1,Name an instrument that is a pain to haul up a flight of stairs.,Tuba / Sousaphone,16
+Main,6,1,Name an instrument that is a pain to haul up a flight of stairs.,Double Bass,12
+Main,6,1,Name an instrument that is a pain to haul up a flight of stairs.,Harp,8
+Main,6,1,Name an instrument that is a pain to haul up a flight of stairs.,Guitar Amp / PA Speaker,4
+Main,7,2,Name a famous classical piece even non-musicians recognize immediately.,Beethoven's 5th Symphony,32
+Main,7,2,Name a famous classical piece even non-musicians recognize immediately.,Fur Elise,23
+Main,7,2,Name a famous classical piece even non-musicians recognize immediately.,Canon in D,16
+Main,7,2,Name a famous classical piece even non-musicians recognize immediately.,The Nutcracker,12
+Main,7,2,Name a famous classical piece even non-musicians recognize immediately.,Ode to Joy,10
+Main,7,2,Name a famous classical piece even non-musicians recognize immediately.,William Tell Overture,7
+Main,8,2,Name a percussion instrument besides a standard drum.,Cymbals,29
+Main,8,2,Name a percussion instrument besides a standard drum.,Triangle,22
+Main,8,2,Name a percussion instrument besides a standard drum.,Tambourine,19
+Main,8,2,Name a percussion instrument besides a standard drum.,Xylophone / Marimba,14
+Main,8,2,Name a percussion instrument besides a standard drum.,Cowbell,10
+Main,8,2,Name a percussion instrument besides a standard drum.,Timpani / Bell Kit,6
+Main,9,3,Name a section of the orchestra or band that loves playing loud.,Trumpets,35
+Main,9,3,Name a section of the orchestra or band that loves playing loud.,Percussion / Drums,29
+Main,9,3,Name a section of the orchestra or band that loves playing loud.,Trombones,18
+Main,9,3,Name a section of the orchestra or band that loves playing loud.,Saxophones,10
+Main,9,3,Name a section of the orchestra or band that loves playing loud.,Tubas,5
+Main,9,3,Name a section of the orchestra or band that loves playing loud.,French Horns,3
+Main,10,3,Name a piece of gear you plug into a mixing board or stage box.,Microphone,38
+Main,10,3,Name a piece of gear you plug into a mixing board or stage box.,Guitar / DI Box,24
+Main,10,3,Name a piece of gear you plug into a mixing board or stage box.,Keyboard,18
+Main,10,3,Name a piece of gear you plug into a mixing board or stage box.,In-Ear Monitors / Wedges,11
+Main,10,3,Name a piece of gear you plug into a mixing board or stage box.,Laptop / Tracks,6
+Main,10,3,Name a piece of gear you plug into a mixing board or stage box.,Bass,3
+FastMoney,1,1,Name a woodwind instrument.,Clarinet,34
+FastMoney,1,1,Name a woodwind instrument.,Flute,31
+FastMoney,1,1,Name a woodwind instrument.,Saxophone,22
+FastMoney,1,1,Name a woodwind instrument.,Oboe,8
+FastMoney,1,1,Name a woodwind instrument.,Bassoon,5
+FastMoney,2,1,Name a key signature musicians love to play in.,C Major,44
+FastMoney,2,1,Name a key signature musicians love to play in.,B-Flat Major,26
+FastMoney,2,1,Name a key signature musicians love to play in.,G Major,15
+FastMoney,2,1,Name a key signature musicians love to play in.,F Major,10
+FastMoney,2,1,Name a key signature musicians love to play in.,D Major,5
+FastMoney,3,1,"Name a famous band from the 1960s, 70s, or 80s.",The Beatles,43
+FastMoney,3,1,"Name a famous band from the 1960s, 70s, or 80s.",Queen,21
+FastMoney,3,1,"Name a famous band from the 1960s, 70s, or 80s.",Rolling Stones,15
+FastMoney,3,1,"Name a famous band from the 1960s, 70s, or 80s.",Journey,12
+FastMoney,3,1,"Name a famous band from the 1960s, 70s, or 80s.",Fleetwood Mac,9
+FastMoney,4,1,Name something you see on a concert stage.,Microphones,36
+FastMoney,4,1,Name something you see on a concert stage.,Music Stands,25
+FastMoney,4,1,Name something you see on a concert stage.,Speakers / Monitors,18
+FastMoney,4,1,Name something you see on a concert stage.,Stage Lights,13
+FastMoney,4,1,Name something you see on a concert stage.,Cables,8
+FastMoney,5,1,Name a word used to describe tempo.,Fast / Allegro,39
+FastMoney,5,1,Name a word used to describe tempo.,Slow / Adagio,28
+FastMoney,5,1,Name a word used to describe tempo.,Medium / Moderato,17
+FastMoney,5,1,Name a word used to describe tempo.,Accelerando,9
+FastMoney,5,1,Name a word used to describe tempo.,Largo / Presto,7

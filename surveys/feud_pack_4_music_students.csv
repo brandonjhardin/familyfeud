@@ -1,0 +1,85 @@
+Type,RoundNum,Multiplier,Question,Answer,Points
+Main,1,1,Name something every music major carries in their backpack.,Pencil,32
+Main,1,1,Name something every music major carries in their backpack.,Sheet Music / Folder,25
+Main,1,1,Name something every music major carries in their backpack.,Metronome / Tuner,16
+Main,1,1,Name something every music major carries in their backpack.,Water Bottle,12
+Main,1,1,Name something every music major carries in their backpack.,Staff Paper / Notebook,9
+Main,1,1,Name something every music major carries in their backpack.,iPad / Charger,6
+Main,2,1,Name an excuse a music student gives for not practicing enough.,Too Much Homework / Exams,33
+Main,2,1,Name an excuse a music student gives for not practicing enough.,No Open Practice Rooms,24
+Main,2,1,Name an excuse a music student gives for not practicing enough.,Sick / Tired,16
+Main,2,1,Name an excuse a music student gives for not practicing enough.,Reed / String / Instrument Issue,13
+Main,2,1,Name an excuse a music student gives for not practicing enough.,Rehearsal Ran Late,9
+Main,2,1,Name an excuse a music student gives for not practicing enough.,Forgot My Music,5
+Main,3,2,Name a class music majors either love or dread taking.,Music Theory,34
+Main,3,2,Name a class music majors either love or dread taking.,Aural Skills / Ear Training,27
+Main,3,2,Name a class music majors either love or dread taking.,Music History,18
+Main,3,2,Name a class music majors either love or dread taking.,Class Piano,12
+Main,3,2,Name a class music majors either love or dread taking.,Conducting,6
+Main,3,2,Name a class music majors either love or dread taking.,Recital Attendance,3
+Main,4,3,Name something you hear echoing down the practice room hallway.,Scales / Arpeggios,31
+Main,4,3,Name something you hear echoing down the practice room hallway.,Singing / Vocal Warmups,25
+Main,4,3,Name something you hear echoing down the practice room hallway.,Piano,17
+Main,4,3,Name something you hear echoing down the practice room hallway.,Trumpet / Brass,12
+Main,4,3,Name something you hear echoing down the practice room hallway.,Metronome Clicking,9
+Main,4,3,Name something you hear echoing down the practice room hallway.,Same Measure Over and Over,6
+Main,5,1,Name something a band or choir director says in almost every rehearsal.,Watch the Conductor,29
+Main,5,1,Name something a band or choir director says in almost every rehearsal.,Play / Sing in Tune,23
+Main,5,1,Name something a band or choir director says in almost every rehearsal.,One More Time,19
+Main,5,1,Name something a band or choir director says in almost every rehearsal.,Bring a Pencil,14
+Main,5,1,Name something a band or choir director says in almost every rehearsal.,Check Your Dynamics,9
+Main,5,1,Name something a band or choir director says in almost every rehearsal.,Take It From the Top,6
+Main,6,1,Name an item students panic about forgetting on concert night.,Sheet Music / Black Folder,33
+Main,6,1,Name an item students panic about forgetting on concert night.,Concert Black Shoes / Socks,26
+Main,6,1,Name an item students panic about forgetting on concert night.,Reeds / Mouthpiece / Bow,19
+Main,6,1,Name an item students panic about forgetting on concert night.,Instrument,12
+Main,6,1,Name an item students panic about forgetting on concert night.,Bow Tie / Tie,6
+Main,6,1,Name an item students panic about forgetting on concert night.,Water / Throat Lozenges,4
+Main,7,2,Name a classic composer every music student studies.,Beethoven,31
+Main,7,2,Name a classic composer every music student studies.,Mozart,28
+Main,7,2,Name a classic composer every music student studies.,Bach,22
+Main,7,2,Name a classic composer every music student studies.,Chopin,8
+Main,7,2,Name a classic composer every music student studies.,Tchaikovsky,6
+Main,7,2,Name a classic composer every music student studies.,Haydn / Brahms,5
+Main,8,2,Name something a student writes on their sheet music with a pencil.,Fingerings / Slide Positions,28
+Main,8,2,Name something a student writes on their sheet music with a pencil.,"Dynamics (f, p, cresc.)",24
+Main,8,2,Name something a student writes on their sheet music with a pencil.,Breath Marks / Bowings,20
+Main,8,2,Name something a student writes on their sheet music with a pencil.,Eyeglasses / Watch Conductor,15
+Main,8,2,Name something a student writes on their sheet music with a pencil.,Accidentals / Sharps & Flats,9
+Main,8,2,Name something a student writes on their sheet music with a pencil.,Measure Numbers / Cuts,4
+Main,9,3,Name a sign that jury week is right around the corner.,Practice Rooms Are All Full,35
+Main,9,3,Name a sign that jury week is right around the corner.,Lots of Coffee / Energy Drinks,24
+Main,9,3,Name a sign that jury week is right around the corner.,Practicing Scales Nonstop,17
+Main,9,3,Name a sign that jury week is right around the corner.,Dressing Up / Dress Rehearsals,12
+Main,9,3,Name a sign that jury week is right around the corner.,Accompanist Panic,8
+Main,9,3,Name a sign that jury week is right around the corner.,No Sleep,4
+Main,10,3,Name a musical term written in Italian.,Forte,30
+Main,10,3,Name a musical term written in Italian.,Piano,25
+Main,10,3,Name a musical term written in Italian.,Allegro,17
+Main,10,3,Name a musical term written in Italian.,Crescendo,13
+Main,10,3,Name a musical term written in Italian.,Staccato,9
+Main,10,3,Name a musical term written in Italian.,Fermata / Rubato,6
+FastMoney,1,1,Name a clef used in music notation.,Treble Clef,54
+FastMoney,1,1,Name a clef used in music notation.,Bass Clef,34
+FastMoney,1,1,Name a clef used in music notation.,Alto Clef,7
+FastMoney,1,1,Name a clef used in music notation.,Tenor Clef,4
+FastMoney,1,1,Name a clef used in music notation.,Percussion Clef,1
+FastMoney,2,1,Name an instrument in the brass family.,Trumpet,45
+FastMoney,2,1,Name an instrument in the brass family.,Trombone,24
+FastMoney,2,1,Name an instrument in the brass family.,French Horn,16
+FastMoney,2,1,Name an instrument in the brass family.,Tuba,11
+FastMoney,2,1,Name an instrument in the brass family.,Euphonium,4
+FastMoney,3,1,Name a common time signature.,4/4,58
+FastMoney,3,1,Name a common time signature.,3/4,24
+FastMoney,3,1,Name a common time signature.,6/8,10
+FastMoney,3,1,Name a common time signature.,2/4,6
+FastMoney,3,1,Name a common time signature.,2/2,2
+FastMoney,4,1,Name a syllable in solfege.,Do,49
+FastMoney,4,1,Name a syllable in solfege.,Re,18
+FastMoney,4,1,Name a syllable in solfege.,Mi,13
+FastMoney,4,1,Name a syllable in solfege.,Sol,11
+FastMoney,4,1,Name a syllable in solfege.,Fa / La / Ti,9
+FastMoney,5,1,Name a voice part in a standard four-part choir.,Soprano,38
+FastMoney,5,1,Name a voice part in a standard four-part choir.,Alto,26
+FastMoney,5,1,Name a voice part in a standard four-part choir.,Tenor,21
+FastMoney,5,1,Name a voice part in a standard four-part choir.,Bass,15

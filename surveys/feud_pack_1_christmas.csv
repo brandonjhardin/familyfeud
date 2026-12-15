@@ -1,0 +1,95 @@
+Type,RoundNum,Multiplier,Question,Answer,Points
+Main,1,1,Name something people put on top of a Christmas tree.,Star,48
+Main,1,1,Name something people put on top of a Christmas tree.,Angel,39
+Main,1,1,Name something people put on top of a Christmas tree.,Bow / Ribbon,7
+Main,1,1,Name something people put on top of a Christmas tree.,Santa Hat,4
+Main,1,1,Name something people put on top of a Christmas tree.,Snowflake,2
+Main,2,1,Name a classic Christmas movie families watch every year.,Home Alone,28
+Main,2,1,Name a classic Christmas movie families watch every year.,Elf,24
+Main,2,1,Name a classic Christmas movie families watch every year.,A Christmas Story,17
+Main,2,1,Name a classic Christmas movie families watch every year.,It's a Wonderful Life,13
+Main,2,1,Name a classic Christmas movie families watch every year.,The Grinch,10
+Main,2,1,Name a classic Christmas movie families watch every year.,A Charlie Brown Christmas,5
+Main,2,1,Name a classic Christmas movie families watch every year.,White Christmas,3
+Main,3,2,Name a food or treat you almost only eat at Christmas.,Eggnog,27
+Main,3,2,Name a food or treat you almost only eat at Christmas.,Candy Canes,23
+Main,3,2,Name a food or treat you almost only eat at Christmas.,Gingerbread Cookies,18
+Main,3,2,Name a food or treat you almost only eat at Christmas.,Fruitcake,14
+Main,3,2,Name a food or treat you almost only eat at Christmas.,Peppermint Bark,10
+Main,3,2,Name a food or treat you almost only eat at Christmas.,Figgy / Plum Pudding,5
+Main,3,2,Name a food or treat you almost only eat at Christmas.,Yule Log Cake,3
+Main,4,3,Name something that can go wrong on Christmas morning.,Forgot Batteries,31
+Main,4,3,Name something that can go wrong on Christmas morning.,Wrong Size / Gift,22
+Main,4,3,Name something that can go wrong on Christmas morning.,Burnt Breakfast / Dinner,16
+Main,4,3,Name something that can go wrong on Christmas morning.,Pet Ruins Tree / Gifts,12
+Main,4,3,Name something that can go wrong on Christmas morning.,Kids Wake Up Too Early,10
+Main,4,3,Name something that can go wrong on Christmas morning.,Power Goes Out,5
+Main,4,3,Name something that can go wrong on Christmas morning.,Missing Gift Tag,4
+Main,5,1,Name one of Santa's reindeer.,Rudolph,34
+Main,5,1,Name one of Santa's reindeer.,Dasher,19
+Main,5,1,Name one of Santa's reindeer.,Dancer,14
+Main,5,1,Name one of Santa's reindeer.,Prancer,11
+Main,5,1,Name one of Santa's reindeer.,Vixen,8
+Main,5,1,Name one of Santa's reindeer.,Comet,6
+Main,5,1,Name one of Santa's reindeer.,Cupid,4
+Main,5,1,Name one of Santa's reindeer.,Donner / Blitzen,4
+Main,6,1,Name a gift people secretly re-gift to someone else.,Fruitcake,29
+Main,6,1,Name a gift people secretly re-gift to someone else.,Scented Candles,22
+Main,6,1,Name a gift people secretly re-gift to someone else.,Coffee Mug,18
+Main,6,1,Name a gift people secretly re-gift to someone else.,Ugly Sweater / Socks,14
+Main,6,1,Name a gift people secretly re-gift to someone else.,Gift Card,10
+Main,6,1,Name a gift people secretly re-gift to someone else.,Bath / Lotion Set,7
+Main,7,2,Name a Christmas carol everyone knows the words to.,Jingle Bells,30
+Main,7,2,Name a Christmas carol everyone knows the words to.,Silent Night,24
+Main,7,2,Name a Christmas carol everyone knows the words to.,Rudolph the Red-Nosed Reindeer,16
+Main,7,2,Name a Christmas carol everyone knows the words to.,Joy to the World,12
+Main,7,2,Name a Christmas carol everyone knows the words to.,Deck the Halls,9
+Main,7,2,Name a Christmas carol everyone knows the words to.,We Wish You a Merry Christmas,6
+Main,7,2,Name a Christmas carol everyone knows the words to.,O Holy Night,3
+Main,8,2,Name something you find inside a Christmas stocking.,Candy / Chocolate,36
+Main,8,2,Name something you find inside a Christmas stocking.,Socks,21
+Main,8,2,Name something you find inside a Christmas stocking.,Orange / Fruit,14
+Main,8,2,Name something you find inside a Christmas stocking.,Gift Cards,12
+Main,8,2,Name something you find inside a Christmas stocking.,Small Toys,9
+Main,8,2,Name something you find inside a Christmas stocking.,Toothbrush / Lip Balm,5
+Main,8,2,Name something you find inside a Christmas stocking.,Coal,3
+Main,9,3,Name something people do on Christmas Eve.,Go to Church / Candlelight Service,29
+Main,9,3,Name something people do on Christmas Eve.,Open One Present,22
+Main,9,3,Name something people do on Christmas Eve.,Leave Milk & Cookies for Santa,18
+Main,9,3,Name something people do on Christmas Eve.,Watch Christmas Movies,14
+Main,9,3,Name something people do on Christmas Eve.,Wrap Last-Minute Gifts,11
+Main,9,3,Name something people do on Christmas Eve.,Drive Around to See Lights,6
+Main,10,3,Name something found in a Nativity scene.,Baby Jesus,32
+Main,10,3,Name something found in a Nativity scene.,Mary,18
+Main,10,3,Name something found in a Nativity scene.,Joseph,14
+Main,10,3,Name something found in a Nativity scene.,Manger / Stable,12
+Main,10,3,Name something found in a Nativity scene.,Wise Men,10
+Main,10,3,Name something found in a Nativity scene.,Shepherds,7
+Main,10,3,Name something found in a Nativity scene.,Animals / Sheep / Donkey,4
+Main,10,3,Name something found in a Nativity scene.,Angel / Star,3
+FastMoney,1,1,Name a color associated with Christmas.,Red,45
+FastMoney,1,1,Name a color associated with Christmas.,Green,36
+FastMoney,1,1,Name a color associated with Christmas.,Gold,10
+FastMoney,1,1,Name a color associated with Christmas.,White,6
+FastMoney,1,1,Name a color associated with Christmas.,Silver,3
+FastMoney,2,1,Name something you hang on a Christmas tree.,Ornaments,42
+FastMoney,2,1,Name something you hang on a Christmas tree.,Lights,28
+FastMoney,2,1,Name something you hang on a Christmas tree.,Tinsel,14
+FastMoney,2,1,Name something you hang on a Christmas tree.,Candy Canes,10
+FastMoney,2,1,Name something you hang on a Christmas tree.,Garland,6
+FastMoney,3,1,Name a drink people enjoy on a cold December night.,Hot Chocolate,52
+FastMoney,3,1,Name a drink people enjoy on a cold December night.,Eggnog,22
+FastMoney,3,1,Name a drink people enjoy on a cold December night.,Apple Cider,14
+FastMoney,3,1,Name a drink people enjoy on a cold December night.,Coffee,8
+FastMoney,3,1,Name a drink people enjoy on a cold December night.,Tea,4
+FastMoney,4,1,Name something you need to wrap a Christmas present.,Wrapping Paper,44
+FastMoney,4,1,Name something you need to wrap a Christmas present.,Tape,31
+FastMoney,4,1,Name something you need to wrap a Christmas present.,Scissors,14
+FastMoney,4,1,Name something you need to wrap a Christmas present.,Ribbon / Bow,7
+FastMoney,4,1,Name something you need to wrap a Christmas present.,Gift Tag,4
+FastMoney,5,1,Name a word that comes after 'Christmas'.,Tree,39
+FastMoney,5,1,Name a word that comes after 'Christmas'.,Eve,26
+FastMoney,5,1,Name a word that comes after 'Christmas'.,Day,14
+FastMoney,5,1,Name a word that comes after 'Christmas'.,Lights,11
+FastMoney,5,1,Name a word that comes after 'Christmas'.,Carols,6
+FastMoney,5,1,Name a word that comes after 'Christmas'.,Morning,4

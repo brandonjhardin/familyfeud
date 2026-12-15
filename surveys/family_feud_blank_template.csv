@@ -1,0 +1,11 @@
+Type,RoundNum,Multiplier,Question,Answer,Points
+Main,1,1,Name a popular pizza topping.,Pepperoni,40
+Main,1,1,Name a popular pizza topping.,Cheese,30
+Main,1,1,Name a popular pizza topping.,Sausage,20
+Main,1,1,Name a popular pizza topping.,Mushrooms,10
+Main,2,2,Name something you bring to the beach.,Towel,45
+Main,2,2,Name something you bring to the beach.,Sunscreen,35
+Main,2,2,Name something you bring to the beach.,Sunglasses,20
+FastMoney,1,1,Name a flavor of ice cream.,Chocolate,45
+FastMoney,1,1,Name a flavor of ice cream.,Vanilla,35
+FastMoney,1,1,Name a flavor of ice cream.,Strawberry,20

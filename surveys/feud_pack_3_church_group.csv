@@ -1,0 +1,88 @@
+Type,RoundNum,Multiplier,Question,Answer,Points
+Main,1,1,Name a dish you are guaranteed to see at a church potluck.,Fried Chicken,29
+Main,1,1,Name a dish you are guaranteed to see at a church potluck.,Potato Salad,22
+Main,1,1,Name a dish you are guaranteed to see at a church potluck.,Mac and Cheese,17
+Main,1,1,Name a dish you are guaranteed to see at a church potluck.,Casserole,14
+Main,1,1,Name a dish you are guaranteed to see at a church potluck.,Deviled Eggs,9
+Main,1,1,Name a dish you are guaranteed to see at a church potluck.,Banana Pudding / Dessert,6
+Main,1,1,Name a dish you are guaranteed to see at a church potluck.,Sweet Tea,3
+Main,2,1,Name a famous Bible story taught in almost every Sunday School class.,Noah's Ark,31
+Main,2,1,Name a famous Bible story taught in almost every Sunday School class.,David and Goliath,26
+Main,2,1,Name a famous Bible story taught in almost every Sunday School class.,Jonah and the Whale,16
+Main,2,1,Name a famous Bible story taught in almost every Sunday School class.,Daniel in the Lions' Den,13
+Main,2,1,Name a famous Bible story taught in almost every Sunday School class.,The Nativity / Birth of Jesus,9
+Main,2,1,Name a famous Bible story taught in almost every Sunday School class.,Creation,5
+Main,3,2,Name something people do right before church starts.,Grab Coffee / Donuts,32
+Main,3,2,Name something people do right before church starts.,Find a Seat,24
+Main,3,2,Name something people do right before church starts.,Greet Friends / Shake Hands,18
+Main,3,2,Name something people do right before church starts.,Silence Their Phone,12
+Main,3,2,Name something people do right before church starts.,Drop Kids at Nursery,9
+Main,3,2,Name something people do right before church starts.,Read the Bulletin,5
+Main,4,3,Name a classic hymn nearly everyone in the congregation knows.,Amazing Grace,44
+Main,4,3,Name a classic hymn nearly everyone in the congregation knows.,How Great Thou Art,21
+Main,4,3,Name a classic hymn nearly everyone in the congregation knows.,It Is Well With My Soul,14
+Main,4,3,Name a classic hymn nearly everyone in the congregation knows.,Victory in Jesus,10
+Main,4,3,Name a classic hymn nearly everyone in the congregation knows.,Great Is Thy Faithfulness,7
+Main,4,3,Name a classic hymn nearly everyone in the congregation knows.,"Holy, Holy, Holy",4
+Main,5,1,Name a book of the Bible people can easily find without the table of contents.,Genesis,36
+Main,5,1,Name a book of the Bible people can easily find without the table of contents.,Psalms,25
+Main,5,1,Name a book of the Bible people can easily find without the table of contents.,Revelation,18
+Main,5,1,Name a book of the Bible people can easily find without the table of contents.,Matthew,11
+Main,5,1,Name a book of the Bible people can easily find without the table of contents.,John,6
+Main,5,1,Name a book of the Bible people can easily find without the table of contents.,Proverbs,4
+Main,6,1,Name something you always find in a church pew rack.,Hymnal,34
+Main,6,1,Name something you always find in a church pew rack.,Bible,28
+Main,6,1,Name something you always find in a church pew rack.,Offering Envelopes,17
+Main,6,1,Name something you always find in a church pew rack.,Mini Pencils,12
+Main,6,1,Name something you always find in a church pew rack.,Visitor / Prayer Cards,6
+Main,6,1,Name something you always find in a church pew rack.,Tissues / Candy Wrappers,3
+Main,7,2,Name a job or ministry volunteers serve in on Sunday morning.,Usher / Greeter,31
+Main,7,2,Name a job or ministry volunteers serve in on Sunday morning.,Choir / Worship Team,24
+Main,7,2,Name a job or ministry volunteers serve in on Sunday morning.,Children's Ministry / Nursery,20
+Main,7,2,Name a job or ministry volunteers serve in on Sunday morning.,Sound / Tech Booth,13
+Main,7,2,Name a job or ministry volunteers serve in on Sunday morning.,Sunday School Teacher,8
+Main,7,2,Name a job or ministry volunteers serve in on Sunday morning.,Coffee / Hospitality,4
+Main,8,2,Name an excuse someone gives for being late to church.,Kids Wouldn't Get Ready,37
+Main,8,2,Name an excuse someone gives for being late to church.,Overslept,26
+Main,8,2,Name an excuse someone gives for being late to church.,Traffic / Parking,15
+Main,8,2,Name an excuse someone gives for being late to church.,Couldn't Find Shoes / Clothes,11
+Main,8,2,Name an excuse someone gives for being late to church.,Stopped for Coffee,7
+Main,8,2,Name an excuse someone gives for being late to church.,Time Change,4
+Main,9,3,Name one of the twelve disciples of Jesus.,Peter,33
+Main,9,3,Name one of the twelve disciples of Jesus.,John,21
+Main,9,3,Name one of the twelve disciples of Jesus.,Judas,16
+Main,9,3,Name one of the twelve disciples of Jesus.,Matthew,12
+Main,9,3,Name one of the twelve disciples of Jesus.,James,8
+Main,9,3,Name one of the twelve disciples of Jesus.,Thomas,6
+Main,9,3,Name one of the twelve disciples of Jesus.,Andrew,4
+Main,10,3,Name something a pastor says right before closing a sermon.,In Closing / Finally,34
+Main,10,3,Name something a pastor says right before closing a sermon.,Let Us Pray,27
+Main,10,3,Name something a pastor says right before closing a sermon.,Bow Your Heads,16
+Main,10,3,Name something a pastor says right before closing a sermon.,Please Stand,11
+Main,10,3,Name something a pastor says right before closing a sermon.,One Last Point,8
+Main,10,3,Name something a pastor says right before closing a sermon.,Amen,4
+FastMoney,1,1,Name a fruit of the Spirit from Galatians 5.,Love,42
+FastMoney,1,1,Name a fruit of the Spirit from Galatians 5.,Joy,24
+FastMoney,1,1,Name a fruit of the Spirit from Galatians 5.,Peace,18
+FastMoney,1,1,Name a fruit of the Spirit from Galatians 5.,Patience,10
+FastMoney,1,1,Name a fruit of the Spirit from Galatians 5.,Kindness,6
+FastMoney,2,1,Name an animal mentioned in the Bible.,Sheep / Lamb,39
+FastMoney,2,1,Name an animal mentioned in the Bible.,Lion,23
+FastMoney,2,1,Name an animal mentioned in the Bible.,Donkey,16
+FastMoney,2,1,Name an animal mentioned in the Bible.,Dove,13
+FastMoney,2,1,Name an animal mentioned in the Bible.,Whale / Great Fish,9
+FastMoney,3,1,Name a season or holiday on the church calendar.,Christmas,46
+FastMoney,3,1,Name a season or holiday on the church calendar.,Easter,38
+FastMoney,3,1,Name a season or holiday on the church calendar.,Advent,8
+FastMoney,3,1,Name a season or holiday on the church calendar.,Lent,5
+FastMoney,3,1,Name a season or holiday on the church calendar.,Pentecost,3
+FastMoney,4,1,Name a place people go to eat right after Sunday morning church.,Cracker Barrel,31
+FastMoney,4,1,Name a place people go to eat right after Sunday morning church.,Mexican Restaurant,26
+FastMoney,4,1,Name a place people go to eat right after Sunday morning church.,Home / Potluck,19
+FastMoney,4,1,Name a place people go to eat right after Sunday morning church.,Buffet / Cafeteria,14
+FastMoney,4,1,Name a place people go to eat right after Sunday morning church.,BBQ / Burgers,10
+FastMoney,5,1,Name an instrument commonly played in church worship.,Piano,44
+FastMoney,5,1,Name an instrument commonly played in church worship.,Guitar,25
+FastMoney,5,1,Name an instrument commonly played in church worship.,Organ,16
+FastMoney,5,1,Name an instrument commonly played in church worship.,Drums,10
+FastMoney,5,1,Name an instrument commonly played in church worship.,Violin,5

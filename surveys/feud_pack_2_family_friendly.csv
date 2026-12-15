@@ -1,0 +1,87 @@
+Type,RoundNum,Multiplier,Question,Answer,Points
+Main,1,1,Name something kids always ask for on a long road trip.,Snacks / Food,36
+Main,1,1,Name something kids always ask for on a long road trip.,Bathroom Break,28
+Main,1,1,Name something kids always ask for on a long road trip.,Are We There Yet?,17
+Main,1,1,Name something kids always ask for on a long road trip.,Wi-Fi / Screen Time,10
+Main,1,1,Name something kids always ask for on a long road trip.,Drink / Water,6
+Main,1,1,Name something kids always ask for on a long road trip.,A Souvenir,3
+Main,2,1,Name a chore nobody in the house wants to do.,Clean the Bathroom,31
+Main,2,1,Name a chore nobody in the house wants to do.,Wash Dishes,24
+Main,2,1,Name a chore nobody in the house wants to do.,Take Out Trash,18
+Main,2,1,Name a chore nobody in the house wants to do.,Fold Laundry,14
+Main,2,1,Name a chore nobody in the house wants to do.,Vacuum / Mop,8
+Main,2,1,Name a chore nobody in the house wants to do.,Mow the Lawn,5
+Main,3,2,Name a topping almost everyone likes on pizza.,Pepperoni,41
+Main,3,2,Name a topping almost everyone likes on pizza.,Extra Cheese,25
+Main,3,2,Name a topping almost everyone likes on pizza.,Sausage,14
+Main,3,2,Name a topping almost everyone likes on pizza.,Mushrooms,8
+Main,3,2,Name a topping almost everyone likes on pizza.,Bacon,6
+Main,3,2,Name a topping almost everyone likes on pizza.,Ham / Pineapple,4
+Main,3,2,Name a topping almost everyone likes on pizza.,Peppers,2
+Main,4,3,Name something parents always lose right before leaving the house.,Car Keys,44
+Main,4,3,Name something parents always lose right before leaving the house.,Phone,24
+Main,4,3,Name something parents always lose right before leaving the house.,Wallet / Purse,14
+Main,4,3,Name something parents always lose right before leaving the house.,Shoes,8
+Main,4,3,Name something parents always lose right before leaving the house.,Sunglasses,6
+Main,4,3,Name something parents always lose right before leaving the house.,Kids' Homework / Backpack,4
+Main,5,1,Name a classic board game that can start a friendly family argument.,Monopoly,46
+Main,5,1,Name a classic board game that can start a friendly family argument.,Uno,21
+Main,5,1,Name a classic board game that can start a friendly family argument.,Risk,12
+Main,5,1,Name a classic board game that can start a friendly family argument.,Sorry!,9
+Main,5,1,Name a classic board game that can start a friendly family argument.,Scrabble,7
+Main,5,1,Name a classic board game that can start a friendly family argument.,Clue,5
+Main,6,1,Name something you bring to the beach.,Towel,33
+Main,6,1,Name something you bring to the beach.,Sunscreen,27
+Main,6,1,Name something you bring to the beach.,Umbrella / Tent,14
+Main,6,1,Name something you bring to the beach.,Cooler / Snacks,11
+Main,6,1,Name something you bring to the beach.,Beach Chairs,9
+Main,6,1,Name something you bring to the beach.,Sunglasses,6
+Main,7,2,Name an animal you might see at a petting zoo.,Goat,42
+Main,7,2,Name an animal you might see at a petting zoo.,Sheep / Lamb,21
+Main,7,2,Name an animal you might see at a petting zoo.,Pig,14
+Main,7,2,Name an animal you might see at a petting zoo.,Rabbit / Bunny,11
+Main,7,2,Name an animal you might see at a petting zoo.,Pony / Donkey,7
+Main,7,2,Name an animal you might see at a petting zoo.,Chicken / Duck,5
+Main,8,2,Name something people forget to pack for vacation.,Toothbrush,35
+Main,8,2,Name something people forget to pack for vacation.,Phone Charger,26
+Main,8,2,Name something people forget to pack for vacation.,Socks / Underwear,15
+Main,8,2,Name something people forget to pack for vacation.,Sunscreen,10
+Main,8,2,Name something people forget to pack for vacation.,Pajamas,8
+Main,8,2,Name something people forget to pack for vacation.,Swimsuit,6
+Main,9,3,Name a breakfast food kids love on Saturday morning.,Pancakes,34
+Main,9,3,Name a breakfast food kids love on Saturday morning.,Waffles,22
+Main,9,3,Name a breakfast food kids love on Saturday morning.,Cereal,18
+Main,9,3,Name a breakfast food kids love on Saturday morning.,Bacon,13
+Main,9,3,Name a breakfast food kids love on Saturday morning.,French Toast,8
+Main,9,3,Name a breakfast food kids love on Saturday morning.,Donuts,5
+Main,10,3,Name something you hear a dad say at a restaurant.,We Have Food at Home,30
+Main,10,3,Name something you hear a dad say at a restaurant.,Check the Bill / Too Expensive,24
+Main,10,3,Name something you hear a dad say at a restaurant.,Water Is Fine,18
+Main,10,3,Name something you hear a dad say at a restaurant.,Do You Need a Box?,13
+Main,10,3,Name something you hear a dad say at a restaurant.,Dad Joke to the Server,9
+Main,10,3,Name something you hear a dad say at a restaurant.,Let's Beat the Rush,6
+FastMoney,1,1,Name a flavor of ice cream.,Chocolate,38
+FastMoney,1,1,Name a flavor of ice cream.,Vanilla,32
+FastMoney,1,1,Name a flavor of ice cream.,Strawberry,14
+FastMoney,1,1,Name a flavor of ice cream.,Cookies & Cream,10
+FastMoney,1,1,Name a flavor of ice cream.,Mint Chocolate Chip,6
+FastMoney,2,1,Name a popular household pet.,Dog,54
+FastMoney,2,1,Name a popular household pet.,Cat,32
+FastMoney,2,1,Name a popular household pet.,Fish,7
+FastMoney,2,1,Name a popular household pet.,Hamster,4
+FastMoney,2,1,Name a popular household pet.,Bird,3
+FastMoney,3,1,Name a sport played with a round ball.,Basketball,36
+FastMoney,3,1,Name a sport played with a round ball.,Soccer,30
+FastMoney,3,1,Name a sport played with a round ball.,Baseball,18
+FastMoney,3,1,Name a sport played with a round ball.,Volleyball,9
+FastMoney,3,1,Name a sport played with a round ball.,Tennis,7
+FastMoney,4,1,Name something you see in the sky at night.,Stars,46
+FastMoney,4,1,Name something you see in the sky at night.,Moon,40
+FastMoney,4,1,Name something you see in the sky at night.,Airplane,8
+FastMoney,4,1,Name something you see in the sky at night.,Clouds,4
+FastMoney,4,1,Name something you see in the sky at night.,Shooting Star,2
+FastMoney,5,1,Name a room in a house.,Kitchen,37
+FastMoney,5,1,Name a room in a house.,Living Room,28
+FastMoney,5,1,Name a room in a house.,Bedroom,20
+FastMoney,5,1,Name a room in a house.,Bathroom,11
+FastMoney,5,1,Name a room in a house.,Garage,4

@@ -1,0 +1,84 @@
+Type,RoundNum,Multiplier,Question,Answer,Points
+Main,1,1,Name something people do the very first minute after waking up.,Check Their Phone,38
+Main,1,1,Name something people do the very first minute after waking up.,Use the Bathroom,24
+Main,1,1,Name something people do the very first minute after waking up.,Hit Snooze,17
+Main,1,1,Name something people do the very first minute after waking up.,Stretch / Yawn,11
+Main,1,1,Name something people do the very first minute after waking up.,Make Coffee,7
+Main,1,1,Name something people do the very first minute after waking up.,Brush Teeth,3
+Main,2,1,Name a place where you are supposed to be quiet.,Library,43
+Main,2,1,Name a place where you are supposed to be quiet.,Movie Theater,24
+Main,2,1,Name a place where you are supposed to be quiet.,Church,16
+Main,2,1,Name a place where you are supposed to be quiet.,Hospital,9
+Main,2,1,Name a place where you are supposed to be quiet.,Museum,5
+Main,2,1,Name a place where you are supposed to be quiet.,Classroom / Exam,3
+Main,3,2,Name something people buy even though they already have plenty at home.,Shoes,28
+Main,3,2,Name something people buy even though they already have plenty at home.,Coffee Mugs,21
+Main,3,2,Name something people buy even though they already have plenty at home.,Clothes / T-Shirts,18
+Main,3,2,Name something people buy even though they already have plenty at home.,Pens,14
+Main,3,2,Name something people buy even though they already have plenty at home.,Books,11
+Main,3,2,Name something people buy even though they already have plenty at home.,Reusable Bags / Tupperware,8
+Main,4,3,Name a reason someone might call in sick to work when they are not actually sick.,Wanted a Day Off / Mental Health,32
+Main,4,3,Name a reason someone might call in sick to work when they are not actually sick.,Vacation / Long Weekend,24
+Main,4,3,Name a reason someone might call in sick to work when they are not actually sick.,Job Interview,18
+Main,4,3,Name a reason someone might call in sick to work when they are not actually sick.,Big Game / Concert,13
+Main,4,3,Name a reason someone might call in sick to work when they are not actually sick.,Overslept,8
+Main,4,3,Name a reason someone might call in sick to work when they are not actually sick.,Nice Weather,5
+Main,5,1,Name something you find in the glove compartment of a car.,Registration / Insurance,37
+Main,5,1,Name something you find in the glove compartment of a car.,Napkins,23
+Main,5,1,Name something you find in the glove compartment of a car.,Owner's Manual,16
+Main,5,1,Name something you find in the glove compartment of a car.,Flashlight,11
+Main,5,1,Name something you find in the glove compartment of a car.,Pens / Tire Gauge,8
+Main,5,1,Name something you find in the glove compartment of a car.,Sunglasses,5
+Main,6,1,Name a fruit that is red.,Apple,41
+Main,6,1,Name a fruit that is red.,Strawberry,30
+Main,6,1,Name a fruit that is red.,Cherry,15
+Main,6,1,Name a fruit that is red.,Raspberry,8
+Main,6,1,Name a fruit that is red.,Watermelon,4
+Main,6,1,Name a fruit that is red.,Pomegranate,2
+Main,7,2,Name something people check twice before going to bed.,Door Locks,42
+Main,7,2,Name something people check twice before going to bed.,Alarm Clock,26
+Main,7,2,Name something people check twice before going to bed.,Phone / Messages,14
+Main,7,2,Name something people check twice before going to bed.,Stove / Lights,11
+Main,7,2,Name something people check twice before going to bed.,Kids / Pets,7
+Main,8,2,Name a profession where people wear a uniform.,Police Officer,32
+Main,8,2,Name a profession where people wear a uniform.,Firefighter,21
+Main,8,2,Name a profession where people wear a uniform.,Nurse / Doctor,18
+Main,8,2,Name a profession where people wear a uniform.,Military,14
+Main,8,2,Name a profession where people wear a uniform.,Pilot,9
+Main,8,2,Name a profession where people wear a uniform.,Delivery Driver / Mail Carrier,6
+Main,9,3,Name something that gets more expensive every single year.,Groceries / Food,36
+Main,9,3,Name something that gets more expensive every single year.,Gas,23
+Main,9,3,Name something that gets more expensive every single year.,Housing / Rent,18
+Main,9,3,Name something that gets more expensive every single year.,Cars,11
+Main,9,3,Name something that gets more expensive every single year.,College Tuition,7
+Main,9,3,Name something that gets more expensive every single year.,Concert / Movie Tickets,5
+Main,10,3,Name something people try to fix with duct tape.,Car Bumper / Mirror,28
+Main,10,3,Name something people try to fix with duct tape.,Pipes / Leaks,22
+Main,10,3,Name something people try to fix with duct tape.,Broken Chair / Furniture,18
+Main,10,3,Name something people try to fix with duct tape.,Shoes,13
+Main,10,3,Name something people try to fix with duct tape.,Torn Hose / Cord,11
+Main,10,3,Name something people try to fix with duct tape.,Suitcase / Box,8
+FastMoney,1,1,Name a month with 31 days.,January,36
+FastMoney,1,1,Name a month with 31 days.,December,24
+FastMoney,1,1,Name a month with 31 days.,July,17
+FastMoney,1,1,Name a month with 31 days.,October,13
+FastMoney,1,1,Name a month with 31 days.,August,10
+FastMoney,2,1,Name something you spread on toast.,Butter,47
+FastMoney,2,1,Name something you spread on toast.,Peanut Butter,25
+FastMoney,2,1,Name something you spread on toast.,Jam / Jelly,19
+FastMoney,2,1,Name something you spread on toast.,Cream Cheese,6
+FastMoney,2,1,Name something you spread on toast.,Honey,3
+FastMoney,3,1,Name a major U.S. city people love to visit.,New York City,42
+FastMoney,3,1,Name a major U.S. city people love to visit.,Orlando,21
+FastMoney,3,1,Name a major U.S. city people love to visit.,Chicago,15
+FastMoney,3,1,Name a major U.S. city people love to visit.,Nashville,12
+FastMoney,3,1,Name a major U.S. city people love to visit.,Los Angeles,10
+FastMoney,4,1,Name something you keep in your kitchen junk drawer.,Batteries,31
+FastMoney,4,1,Name something you keep in your kitchen junk drawer.,Rubber Bands,24
+FastMoney,4,1,Name something you keep in your kitchen junk drawer.,Tape,19
+FastMoney,4,1,Name something you keep in your kitchen junk drawer.,Scissors,15
+FastMoney,4,1,Name something you keep in your kitchen junk drawer.,Pens / Takeout Menus,11
+FastMoney,5,1,Name an animal that moves very slowly.,Turtle,44
+FastMoney,5,1,Name an animal that moves very slowly.,Sloth,31
+FastMoney,5,1,Name an animal that moves very slowly.,Snail,21
+FastMoney,5,1,Name an animal that moves very slowly.,Koala,4
