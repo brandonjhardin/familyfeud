@@ -1,0 +1,3226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Family Feud! Classic Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Bebas+Neue&family=Inter:wght@400;600;700;800;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <!-- Firebase Realtime Database (Compat v10 for zero-build GitHub Pages hosting) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <style>
+    :root {
+      /* 1976 Classic Richard Dawson Studio Palette */
+      --wall-top: #df740c;
+      --wall-mid: #bd5302;
+      --wall-bot: #7d3100;
+      --arch-top: #3787cf;
+      --arch-mid: #2365a8;
+      --arch-bot: #154275;
+      --walnut-light: #6e3b17;
+      --walnut-mid: #47240c;
+      --walnut-dark: #251105;
+      --board-gold-1: #f5c946;
+      --board-gold-2: #d69c18;
+      --board-gold-3: #a87307;
+      --gold: #ffcc29;
+      --gold-bright: #ffe97d;
+      --eggcrate-bg: #0c0c0d;
+      --eggcrate-amber: #ffcf33;
+      --eggcrate-glow: rgba(255, 198, 41, 0.72);
+      --tile-black-1: #232325;
+      --tile-black-2: #0f0f11;
+      --accent-red: #dc2626;
+      --accent-green: #16a34a;
+      --panel-dark: #0f172a;
+      --panel-border: #1e293b;
+      --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+      --font-score: 'Bebas Neue', Impact, sans-serif;
+      --font-slab: 'Alfa Slab One', Georgia, serif;
+      --font-dot: 'Silkscreen', 'Courier New', monospace;
+      --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body.theme-christmas {
+      --wall-top: #155c34;
+      --wall-mid: #0c3b20;
+      --wall-bot: #051c0f;
+      --arch-top: #9e1b24;
+      --arch-mid: #6e0f16;
+      --arch-bot: #40060a;
+      --walnut-light: #8f631c;
+      --walnut-mid: #593b0d;
+      --walnut-dark: #2e1d05;
+      --board-gold-1: #f7d35c;
+      --board-gold-2: #cfa022;
+      --board-gold-3: #99700e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: #140802;
+      color: #ffffff;
+      font-family: var(--font-ui);
+      overflow: hidden;
+    }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+
+    /* ================= SNOW OVERLAY (CHRISTMAS THEME) ================= */
+    .snow-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+      display: none;
+    }
+    body.theme-christmas .snow-layer { display: block; }
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 14px;
+      animation: snowfall linear infinite;
+      user-select: none;
+    }
+    @keyframes snowfall {
+      0% { transform: translateY(-10px) translateX(0); opacity: 0; }
+      10% { opacity: 0.75; }
+      90% { opacity: 0.75; }
+      100% { transform: translateY(105vh) translateX(26px); opacity: 0; }
+    }
+
+    /* ================= BUTTONS & FORM CONTROLS ================= */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 15px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 0.1s, filter 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:hover { filter: brightness(1.08); }
+    .btn-gold { background: linear-gradient(180deg, #ffd84d 0%, #eab308 100%); color: #111827; }
+    .btn-blue { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #fff; }
+    .btn-emerald { background: linear-gradient(180deg, #16a34a 0%, #15803d 100%); color: #fff; }
+    .btn-purple { background: linear-gradient(180deg, #7c3aed 0%, #6d28d9 100%); color: #fff; }
+    .btn-red { background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%); color: #fff; }
+    .btn-dark { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .btn-sm { padding: 7px 11px; font-size: 0.79rem; border-radius: 8px; }
+    .btn-xs { padding: 5px 8px; font-size: 0.72rem; border-radius: 6px; }
+
+    .text-input, .select-input {
+      width: 100%;
+      background: #020617;
+      border: 1px solid #334155;
+      color: #fff;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .field-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #fde68a;
+      margin-bottom: 7px;
+    }
+    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill-btn {
+      flex: 1;
+      min-width: 72px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.06);
+      color: #e2e8f0;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    .pill-btn.active {
+      background: var(--gold);
+      color: #020617;
+      border-color: var(--gold);
+    }
+
+    /* ================= LAUNCH HUB ================= */
+    #view-hub {
+      height: 100%;
+      width: 100%;
+      overflow-y: auto;
+      background: radial-gradient(circle at top, var(--wall-top) 0%, var(--wall-mid) 52%, var(--wall-bot) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+    }
+    .hub-card {
+      width: 100%;
+      max-width: 790px;
+      background: rgba(22, 42, 74, 0.94);
+      border: 5px solid var(--walnut-mid);
+      box-shadow: 0 0 0 3px var(--gold), 0 24px 64px rgba(0,0,0,0.75);
+      border-radius: 22px;
+      padding: 26px 28px;
+      position: relative;
+      z-index: 3;
+    }
+    body.theme-christmas .hub-card {
+      background: rgba(58, 12, 16, 0.94);
+    }
+    .hub-logo-box {
+      margin: 0 auto 18px;
+      width: fit-content;
+      padding: 12px 34px;
+      border-radius: 12px;
+      background: #0a0a0c;
+      border: 4px solid var(--walnut-light);
+      box-shadow: 0 0 0 2px var(--gold), 0 8px 24px rgba(0,0,0,0.7), inset 0 0 20px rgba(0,0,0,0.9);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hub-logo-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(0,0,0,0.45) 1px, transparent 1px);
+      background-size: 4px 4px;
+      pointer-events: none;
+    }
+    .hub-title {
+      font-family: var(--font-dot);
+      font-size: clamp(1.9rem, 5.2vw, 3.1rem);
+      color: var(--eggcrate-amber);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-shadow: 0 0 14px var(--eggcrate-glow), 0 0 28px rgba(255, 180, 20, 0.45);
+      line-height: 1.1;
+    }
+    .hub-sub {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #93c5fd;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .sync-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(10, 18, 36, 0.85);
+      border: 1px solid rgba(255, 204, 41, 0.35);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .status-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 7px;
+      background: #f59e0b;
+    }
+    .status-dot.cloud { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) {
+      .hub-grid { grid-template-columns: 1fr; }
+      .hub-card { padding: 18px 14px; }
+    }
+    .field-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 204, 41, 0.25);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .room-row { display: flex; gap: 8px; align-items: center; }
+    .room-input {
+      flex: 1;
+      background: #020617;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      letter-spacing: 6px;
+      text-align: center;
+      text-transform: uppercase;
+      border-radius: 8px;
+      padding: 5px 10px;
+      min-width: 0;
+    }
+    .launch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+      margin-top: 15px;
+    }
+    @media (max-width: 560px) { .launch-grid { grid-template-columns: 1fr; } }
+    .hub-footer {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 15px;
+      padding-top: 13px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+    }
+
+    /* ================= SPLIT TEST CONTAINER ================= */
+    #view-split {
+      display: flex;
+      height: 100%;
+      width: 100%;
+      background: #000;
+    }
+    .split-board-pane {
+      flex: 1 1 68%;
+      min-width: 0;
+      height: 100%;
+      border-right: 3px solid #1e293b;
+      position: relative;
+    }
+    .split-host-pane {
+      flex: 0 0 370px;
+      max-width: 39%;
+      height: 100%;
+      position: relative;
+      background: var(--panel-dark);
+    }
+    @media (max-width: 980px) {
+      #view-split { flex-direction: column; }
+      .split-board-pane { flex: 1 1 58%; border-right: none; border-bottom: 3px solid #1e293b; }
+      .split-host-pane { flex: 1 1 42%; max-width: 100%; }
+    }
+
+    /* ================= CLASSIC 1976 STUDIO PROJECTOR BOARD ================= */
+    .board-shell {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(255, 224, 150, 0.22) 0%, transparent 62%),
+        linear-gradient(90deg,
+          var(--walnut-dark) 0px, var(--walnut-light) 12px, var(--walnut-mid) 22px, var(--walnut-dark) 26px,
+          transparent 26px, transparent calc(100% - 26px),
+          var(--walnut-dark) calc(100% - 26px), var(--walnut-mid) calc(100% - 22px), var(--walnut-light) calc(100% - 12px), var(--walnut-dark) 100%),
+        linear-gradient(180deg, var(--wall-top) 0%, var(--wall-mid) 55%, var(--wall-bot) 100%);
+      position: relative;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .board-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 14px;
+      background: rgba(20, 10, 4, 0.88);
+      border-bottom: 2px solid var(--walnut-light);
+      gap: 8px;
+      flex-shrink: 0;
+      z-index: 15;
+      flex-wrap: wrap;
+    }
+    .board-brand {
+      font-family: var(--font-dot);
+      font-size: clamp(0.9rem, 1.7vw, 1.25rem);
+      color: var(--eggcrate-amber);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px var(--eggcrate-glow);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mult-badge {
+      background: linear-gradient(180deg, #f5c946, #b57a09);
+      color: #1f1103;
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.8px;
+      border: 1px solid #fff3b0;
+    }
+    .board-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .room-badge {
+      background: rgba(255,204,41,0.14);
+      border: 1px solid rgba(255,204,41,0.55);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 1.4px;
+    }
+
+    /* MAIN STAGE CONTAINER */
+    .board-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 34px 8px;
+      position: relative;
+      z-index: 3;
+      gap: 6px;
+    }
+
+    /* ICONIC CLASSIC WINGED OVAL MARQUEE RIG */
+    .classic-rig {
+      position: relative;
+      width: 100%;
+      max-width: 1220px;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0 10px;
+    }
+
+    /* Giant Ribbed Blue Circular/Oval Center Backdrop */
+    .classic-blue-oval {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(82%, 860px);
+      border-radius: 50% / 48%;
+      background:
+        repeating-linear-gradient(180deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 2px, transparent 2px, transparent 8px),
+        radial-gradient(circle at 50% 45%, var(--arch-top) 0%, var(--arch-mid) 68%, var(--arch-bot) 100%);
+      border: 9px solid var(--walnut-mid);
+      box-shadow:
+        0 0 0 3px var(--walnut-dark),
+        inset 0 0 0 4px var(--walnut-light),
+        inset 0 0 30px rgba(0, 0, 0, 0.48),
+        0 18px 46px rgba(0, 0, 0, 0.7);
+      z-index: 1;
+      overflow: hidden;
+    }
+    /* Subtle Studio Bulb Ring Texture inside the Blue Oval */
+    .classic-blue-oval::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 50% / 48%;
+      background-image: radial-gradient(circle, rgba(255, 250, 224, 0.9) 2.5px, rgba(255, 210, 90, 0.35) 5px, transparent 6px);
+      background-size: 26px 26px;
+      opacity: 0.72;
+      animation: studioTwinkle 1.8s infinite ease-in-out;
+    }
+    .classic-rig.celebrate .classic-blue-oval::before {
+      animation: studioTwinkleFast 0.38s infinite ease-in-out;
+    }
+    @keyframes studioTwinkle {
+      0%, 100% { opacity: 0.75; filter: brightness(1.08); }
+      50% { opacity: 0.48; filter: brightness(0.82); }
+    }
+    @keyframes studioTwinkleFast {
+      0%, 100% { opacity: 1; filter: brightness(1.45); }
+      50% { opacity: 0.45; filter: brightness(0.75); }
+    }
+
+    /* TOP DOT-MATRIX EGGCRATE HEADER ("FAMILY FEUD") */
+    .eggcrate-top-header {
+      position: relative;
+      z-index: 5;
+      background: var(--eggcrate-bg);
+      border: 4px solid var(--walnut-mid);
+      box-shadow:
+        0 0 0 2px var(--walnut-light),
+        0 6px 18px rgba(0,0,0,0.7),
+        inset 0 0 16px rgba(0,0,0,0.95);
+      border-radius: 6px;
+      padding: 4px 28px;
+      min-width: clamp(230px, 38%, 470px);
+      text-align: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .eggcrate-mask::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,0,0,0.34) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.34) 1px, transparent 1px);
+      background-size: 4px 4px;
+      pointer-events: none;
+    }
+    .eggcrate-title-text {
+      font-family: var(--font-dot);
+      font-size: clamp(1.1rem, 2.5vw, 2.15rem);
+      font-weight: 700;
+      color: var(--eggcrate-amber);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px var(--eggcrate-glow), 0 0 22px rgba(255, 178, 15, 0.45);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    /* MIDDLE 3-COLUMN CLASSIC RIG: LEFT SCORE WING | REVOLVING CENTER BOARD | RIGHT SCORE WING */
+    .classic-middle-row {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(128px, 19.5%) minmax(0, 1fr) minmax(128px, 19.5%);
+      align-items: center;
+      gap: 0;
+      margin: 6px 0;
+    }
+
+    /* LEFT & RIGHT SCORE WINGS (Classic Richard Dawson Side Boxes) */
+    .score-wing {
+      position: relative;
+      background:
+        repeating-linear-gradient(180deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 2px, transparent 2px, transparent 8px),
+        linear-gradient(180deg, var(--arch-top) 0%, var(--arch-mid) 60%, var(--arch-bot) 100%);
+      border-top: 7px solid var(--walnut-mid);
+      border-bottom: 7px solid var(--walnut-mid);
+      padding: 16px 12px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.6), inset 0 0 18px rgba(0,0,0,0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-wing.left {
+      border-left: 7px solid var(--walnut-mid);
+      border-radius: 10px 0 0 10px;
+      margin-right: -10px;
+      padding-right: 16px;
+    }
+    .score-wing.right {
+      border-right: 7px solid var(--walnut-mid);
+      border-radius: 0 10px 10px 0;
+      margin-left: -10px;
+      padding-left: 16px;
+    }
+
+    /* Vintage Marquee Bulb Rows on Wings */
+    .wing-bulbs {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .wing-bulbs.top { top: 4px; }
+    .wing-bulbs.bottom { bottom: 4px; }
+    .studio-bulb {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff 0%, #ffe694 55%, #b87309 100%);
+      box-shadow: 0 0 6px 1.5px rgba(255, 224, 130, 0.9);
+      animation: bulbChase 1.05s infinite ease-in-out;
+    }
+    .studio-bulb.p0 { animation-delay: 0s; }
+    .studio-bulb.p1 { animation-delay: 0.35s; }
+    .studio-bulb.p2 { animation-delay: 0.7s; }
+    .classic-rig.celebrate .studio-bulb { animation-duration: 0.34s !important; }
+    @keyframes bulbChase {
+      0%, 100% { opacity: 1; transform: scale(1.08); }
+      50% { opacity: 0.38; transform: scale(0.88); }
+    }
+    body.theme-christmas .studio-bulb.xr {
+      background: radial-gradient(circle at 35% 35%, #ffd6d6 0%, #ef4444 55%, #8f0d14 100%);
+      box-shadow: 0 0 7px 2px rgba(239, 68, 68, 0.9);
+    }
+    body.theme-christmas .studio-bulb.xg {
+      background: radial-gradient(circle at 35% 35%, #dcfce7 0%, #22c55e 55%, #0c5c29 100%);
+      box-shadow: 0 0 7px 2px rgba(34, 197, 94, 0.9);
+    }
+
+    /* Recessed Black Eggcrate Score Box inside Each Wing */
+    .eggcrate-score-box {
+      width: 100%;
+      background: var(--eggcrate-bg);
+      border: 4px solid var(--walnut-mid);
+      box-shadow: 0 0 0 2px var(--walnut-light), inset 0 0 18px rgba(0,0,0,0.95), 0 4px 12px rgba(0,0,0,0.65);
+      border-radius: 6px;
+      padding: 6px 6px 8px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .score-wing.active-team .eggcrate-score-box {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px #fff3b0, 0 0 24px rgba(255, 204, 41, 0.85), inset 0 0 18px rgba(255, 204, 41, 0.16);
+    }
+    .score-wing.buzzed .eggcrate-score-box {
+      border-color: #4ade80;
+      box-shadow: 0 0 0 2px #bbf7d0, 0 0 28px rgba(34, 197, 94, 0.95), inset 0 0 22px rgba(34, 197, 94, 0.28);
+    }
+    .wing-team-name {
+      font-family: var(--font-display);
+      font-size: clamp(0.72rem, 1.35vw, 1.15rem);
+      letter-spacing: 1px;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      border-bottom: 1.5px solid rgba(255, 204, 41, 0.35);
+      padding-bottom: 3px;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      position: relative;
+      z-index: 2;
+    }
+    .wing-score-digits {
+      font-family: var(--font-dot);
+      font-size: clamp(1.65rem, 3.6vw, 3.2rem);
+      font-weight: 700;
+      color: var(--eggcrate-amber);
+      text-shadow: 0 0 12px var(--eggcrate-glow), 0 0 24px rgba(255, 170, 0, 0.45);
+      line-height: 1.05;
+      letter-spacing: 1px;
+      position: relative;
+      z-index: 2;
+    }
+    .wing-status-pill {
+      margin-top: 4px;
+      display: inline-block;
+      background: var(--gold);
+      color: #1c1002;
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 2;
+    }
+    .score-wing.buzzed .wing-status-pill {
+      background: #22c55e;
+      color: #031f0e;
+    }
+
+    /* ================= REVOLVING CENTER BOARD CABINET ================= */
+    .revolve-stage {
+      perspective: 1400px;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 10px;
+      position: relative;
+      z-index: 8;
+      min-height: 0;
+    }
+    .revolve-unit {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+
+    /* Authentic 1976 Horizontal Revolving Wall Animations (Matching Ref Image 3) */
+    .revolve-unit.anim-to-title {
+      animation: classicSpinToTitle 0.85s cubic-bezier(0.32, 0.08, 0.24, 1);
+    }
+    .revolve-unit.anim-to-board {
+      animation: classicSpinToBoard 0.85s cubic-bezier(0.32, 0.08, 0.24, 1);
+    }
+    .revolve-unit.anim-next-round {
+      animation: classicSpinRound 0.92s cubic-bezier(0.34, 0.06, 0.24, 1);
+    }
+    @keyframes classicSpinToTitle {
+      0% { transform: rotateY(-180deg) scale(0.92); filter: brightness(0.72); }
+      50% { transform: rotateY(-90deg) scale(0.86); filter: brightness(0.55); }
+      100% { transform: rotateY(0deg) scale(1); filter: brightness(1); }
+    }
+    @keyframes classicSpinToBoard {
+      0% { transform: rotateY(180deg) scale(0.92); filter: brightness(0.72); }
+      50% { transform: rotateY(90deg) scale(0.86); filter: brightness(0.55); }
+      100% { transform: rotateY(0deg) scale(1); filter: brightness(1); }
+    }
+    @keyframes classicSpinRound {
+      0% { transform: rotateY(0deg) scale(1); }
+      45% { transform: rotateY(90deg) scale(0.88); filter: brightness(0.55); }
+      55% { transform: rotateY(-90deg) scale(0.88); filter: brightness(0.55); }
+      100% { transform: rotateY(0deg) scale(1); filter: brightness(1); }
+    }
+
+    /* Classic 1976 Title Cover Screen ("FAMILY FEUD" Giant Dot-Matrix Wall) */
+    .classic-title-wall {
+      width: 100%;
+      height: 100%;
+      background: #08080a;
+      border: 8px solid var(--walnut-mid);
+      box-shadow: 0 0 0 3px var(--walnut-dark), inset 0 0 36px rgba(0,0,0,0.95), 0 14px 36px rgba(0,0,0,0.8);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .classic-title-wall::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 16px 16px;
+      pointer-events: none;
+    }
+    .title-wall-big {
+      font-family: var(--font-dot);
+      font-size: clamp(2.2rem, 6.2vw, 5.2rem);
+      font-weight: 700;
+      color: var(--eggcrate-amber);
+      text-align: center;
+      line-height: 1.12;
+      letter-spacing: 4px;
+      text-shadow: 0 0 16px var(--eggcrate-glow), 0 0 36px rgba(255, 175, 10, 0.55);
+      position: relative;
+      z-index: 2;
+      animation: titleGlowPulse 2.2s infinite ease-in-out;
+    }
+    @keyframes titleGlowPulse {
+      0%, 100% { filter: brightness(1.08); }
+      50% { filter: brightness(0.9); }
+    }
+    .title-wall-hint {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Classic Golden-Yellow Framed Survey Board */
+    .classic-gold-board {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, var(--board-gold-1) 0%, var(--board-gold-2) 55%, var(--board-gold-3) 100%);
+      border: 6px solid var(--walnut-mid);
+      box-shadow:
+        0 0 0 2.5px var(--walnut-dark),
+        inset 0 0 0 2px #fff2ad,
+        0 14px 36px rgba(0,0,0,0.75);
+      border-radius: 8px;
+      padding: 8px 6px;
+      display: grid;
+      grid-template-columns: clamp(32px, 4.4vw, 54px) minmax(0, 1fr) clamp(32px, 4.4vw, 54px);
+      gap: 6px;
+      min-height: 0;
+    }
+
+    /* Vertical Side Multiplier Banners ("SINGLE" / "DOUBLE" / "TRIPLE") */
+    .vertical-banner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-evenly;
+      background: linear-gradient(180deg, #f8d564 0%, #d49615 100%);
+      border: 2px solid #8a5b05;
+      border-radius: 4px;
+      box-shadow: inset 0 0 8px rgba(255, 250, 210, 0.45);
+      padding: 4px 2px;
+      overflow: hidden;
+    }
+    .vertical-banner span {
+      font-family: var(--font-slab);
+      font-size: clamp(0.82rem, 1.85vw, 1.65rem);
+      color: #ffef9e;
+      -webkit-text-stroke: 1.3px #4d2606;
+      text-shadow: 1.5px 1.5px 0 #3b1c03;
+      line-height: 1;
+    }
+
+    /* Center Column inside Gold Board: 8 Slots + Integrated Round/Bank Footer */
+    .gold-board-core {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 0;
+      min-width: 0;
+    }
+
+    .feud-board-inner {
+      flex: 1;
+      min-height: 0;
+      background: #17120c;
+      border: 3px solid #593807;
+      border-radius: 5px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(4, 1fr);
+      grid-auto-flow: column;
+      gap: 6px;
+      box-shadow: inset 0 0 18px rgba(0,0,0,0.92);
+    }
+
+    /* INDIVIDUAL CLASSIC SLOT (Number Tab + Mechanical Flip Strip) */
+    .classic-slot {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      min-height: 0;
+      perspective: 750px;
+      cursor: pointer;
+    }
+    .classic-slot.unused {
+      cursor: default;
+    }
+    .slot-num-tab {
+      width: clamp(24px, 2.9vw, 38px);
+      background: linear-gradient(180deg, #fae078 0%, #d99f1c 100%);
+      border: 1.5px solid #5c3a04;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 1.8vw, 1.5rem);
+      color: #2b1504;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.55);
+      flex-shrink: 0;
+    }
+    .classic-slot.unused .slot-num-tab {
+      background: linear-gradient(180deg, #c9922c 0%, #996612 100%);
+      color: rgba(43, 21, 4, 0.35);
+    }
+
+    .slot-strip {
+      flex: 1;
+      min-width: 0;
+      border-radius: 4px;
+      border: 2px solid #5c3a04;
+      overflow: hidden;
+      display: flex;
+      align-items: stretch;
+      position: relative;
+    }
+
+    /* Unrevealed Classic Strip (Dark Brass Plate with Subtle Crosshatch) */
+    .slot-strip.hidden-strip {
+      background:
+        repeating-linear-gradient(45deg, rgba(240, 185, 45, 0.14) 0px, rgba(240, 185, 45, 0.14) 4px, transparent 4px, transparent 10px),
+        repeating-linear-gradient(-45deg, rgba(240, 185, 45, 0.14) 0px, rgba(240, 185, 45, 0.14) 4px, transparent 4px, transparent 10px),
+        linear-gradient(180deg, #2b2926 0%, #171614 100%);
+      align-items: center;
+      justify-content: center;
+    }
+    .slot-dash-line {
+      width: 72%;
+      height: 3px;
+      background: repeating-linear-gradient(90deg, rgba(245, 201, 70, 0.55) 0px, rgba(245, 201, 70, 0.55) 8px, transparent 8px, transparent 13px);
+      border-radius: 2px;
+    }
+
+    /* Unused Slot (Authentic 1976 Repeating Amber X Pattern from Ref Image 2) */
+    .slot-strip.empty-x-strip {
+      background:
+        repeating-linear-gradient(135deg, #c47e18 0px, #c47e18 3px, transparent 3px, transparent 11px),
+        repeating-linear-gradient(45deg, #c47e18 0px, #c47e18 3px, transparent 3px, transparent 11px),
+        linear-gradient(180deg, #e0ac34 0%, #b57b10 100%);
+      border-color: #6e4706;
+      opacity: 0.72;
+    }
+
+    /* Revealed Answer Strip (Jet Black Plate + Warm Yellow Caps + Amber Points) */
+    .slot-strip.revealed-strip {
+      background: linear-gradient(180deg, var(--tile-black-1) 0%, var(--tile-black-2) 100%);
+      border-color: var(--gold);
+      box-shadow: inset 0 0 12px rgba(255, 204, 41, 0.18);
+    }
+    .slot-strip.just-flipped {
+      animation: mechanicalFlipIn 0.54s cubic-bezier(0.2, 0.85, 0.3, 1);
+    }
+    .slot-strip.just-flipped::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 20%, rgba(255, 244, 179, 0.65) 50%, transparent 80%);
+      animation: flipSheen 0.58s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes mechanicalFlipIn {
+      0% { transform: rotateX(-92deg); filter: brightness(1.45); }
+      60% { transform: rotateX(12deg); filter: brightness(1.15); }
+      100% { transform: rotateX(0deg); filter: brightness(1); }
+    }
+    @keyframes flipSheen {
+      0% { transform: translateX(-100%); opacity: 0.9; }
+      100% { transform: translateX(120%); opacity: 0; }
+    }
+
+    .ans-text {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 2px 9px;
+      font-family: var(--font-display);
+      font-size: clamp(0.82rem, 1.65vw, 1.48rem);
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #fff3b0;
+      text-shadow: 1.5px 1.5px 0 #000;
+      line-height: 1.06;
+      overflow: hidden;
+    }
+    .ans-pts {
+      width: clamp(38px, 4.6vw, 58px);
+      background: #08080a;
+      border-left: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-score);
+      font-size: clamp(1.25rem, 2.4vw, 2.1rem);
+      color: var(--eggcrate-amber);
+      text-shadow: 0 0 8px var(--eggcrate-glow);
+      flex-shrink: 0;
+    }
+
+    /* Integrated Bottom Status Bar inside the Gold Board (ROUND X | BANK: XXX) */
+    .gold-board-footer {
+      background: #0d0d0f;
+      border: 2.5px solid #593807;
+      border-radius: 5px;
+      padding: 4px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .gbf-round {
+      font-family: var(--font-display);
+      font-size: clamp(0.88rem, 1.55vw, 1.28rem);
+      letter-spacing: 1.5px;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+    }
+    .gbf-bank {
+      font-family: var(--font-dot);
+      font-size: clamp(0.95rem, 1.75vw, 1.42rem);
+      font-weight: 700;
+      color: var(--eggcrate-amber);
+      text-shadow: 0 0 10px var(--eggcrate-glow);
+      letter-spacing: 1.5px;
+    }
+
+    /* ================= BOTTOM STRIKE RACK (X X X) & SURVEY PROMPT ================= */
+    .classic-bottom-zone {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+    .strike-rack {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--walnut-mid);
+      border: 3px solid var(--walnut-dark);
+      box-shadow: 0 0 0 2px var(--walnut-light), 0 6px 16px rgba(0,0,0,0.65);
+      border-radius: 7px;
+      padding: 4px 8px;
+    }
+    .strike-dot-box {
+      width: clamp(34px, 4.2vw, 52px);
+      height: clamp(32px, 3.8vw, 48px);
+      background: #0a0a0c;
+      border: 2px solid #2b180a;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-dot);
+      font-size: clamp(1.25rem, 2.3vw, 2rem);
+      font-weight: 700;
+      color: rgba(185, 28, 28, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+    .strike-dot-box.lit {
+      color: #ff2e2e;
+      border-color: #fca5a5;
+      text-shadow: 0 0 10px #ff2e2e, 0 0 22px #dc2626;
+      box-shadow: inset 0 0 12px rgba(239, 68, 68, 0.45), 0 0 14px rgba(239, 68, 68, 0.65);
+    }
+
+    .prompt-strip {
+      max-width: 960px;
+      width: 100%;
+      background: rgba(16, 11, 8, 0.88);
+      border: 2px solid var(--gold);
+      border-radius: 9px;
+      padding: 5px 14px;
+      text-align: center;
+      font-size: clamp(0.84rem, 1.55vw, 1.24rem);
+      font-weight: 800;
+      color: #fff8dc;
+      text-shadow: 1px 1px 2px #000;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.6);
+    }
+
+    /* ================= FAST MONEY INSIDE CLASSIC GOLD BOARD ================= */
+    .fm-board-inner {
+      flex: 1;
+      min-height: 0;
+      background: #0d0d10;
+      border: 3px solid #593807;
+      border-radius: 5px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .fm-columns {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .fm-col {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      position: relative;
+      min-height: 0;
+    }
+    .fm-col-header {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: clamp(0.85rem, 1.55vw, 1.2rem);
+      color: var(--gold);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .fm-row {
+      flex: 1;
+      display: flex;
+      background: linear-gradient(180deg, var(--tile-black-1) 0%, var(--tile-black-2) 100%);
+      border: 2px solid rgba(255,204,41,0.55);
+      border-radius: 5px;
+      overflow: hidden;
+      align-items: stretch;
+    }
+    .fm-ans-cell {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 2px 9px;
+      font-family: var(--font-display);
+      font-size: clamp(0.82rem, 1.6vw, 1.32rem);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #fff3b0;
+      text-shadow: 1.5px 1.5px 0 #000;
+    }
+    .fm-pts-cell {
+      width: clamp(40px, 4.8vw, 58px);
+      background: #060608;
+      border-left: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-dot);
+      font-size: clamp(1rem, 2vw, 1.55rem);
+      color: var(--eggcrate-amber);
+      text-shadow: 0 0 8px var(--eggcrate-glow);
+    }
+    .fm-curtain {
+      position: absolute;
+      inset: 24px 0 0 0;
+      background: repeating-linear-gradient(135deg, #2b1808 0px, #2b1808 12px, #1a0e04 12px, #1a0e04 24px);
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-dot);
+      font-size: clamp(0.9rem, 1.8vw, 1.4rem);
+      color: var(--eggcrate-amber);
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 10px var(--eggcrate-glow);
+      z-index: 6;
+      text-align: center;
+      padding: 8px;
+    }
+    .fm-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #08080a;
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+      padding: 4px 14px;
+      flex-shrink: 0;
+    }
+    .fm-total-val {
+      font-family: var(--font-dot);
+      font-size: clamp(1.25rem, 2.5vw, 2.05rem);
+      color: var(--eggcrate-amber);
+      text-shadow: 0 0 10px var(--eggcrate-glow);
+      line-height: 1;
+    }
+    .fm-timer-val {
+      font-family: var(--font-dot);
+      font-size: clamp(1.25rem, 2.5vw, 2.05rem);
+      color: #4ade80;
+      line-height: 1;
+    }
+    .fm-timer-val.urgent { color: #f87171; animation: pulseFast 0.5s infinite; }
+    @keyframes pulseFast { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+    /* ================= BIG RED X STRIKE & CELEBRATION OVERLAYS ================= */
+    .strike-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 3vw, 34px);
+      background: rgba(0, 0, 0, 0.48);
+      pointer-events: none;
+      animation: strikeSlam 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+    @keyframes strikeSlam {
+      0% { transform: scale(1.6); opacity: 0; }
+      70% { transform: scale(0.95); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .big-red-x {
+      width: clamp(110px, 19vw, 230px);
+      height: clamp(110px, 19vw, 230px);
+      background: linear-gradient(180deg, #ef4444 0%, #991b1b 100%);
+      border: 8px solid #fff;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: clamp(5.5rem, 13vw, 11.5rem);
+      color: #fff;
+      text-shadow: 0 6px 0 #450a0a;
+      box-shadow: 0 18px 46px rgba(220, 38, 38, 0.85), 0 0 40px rgba(239, 68, 68, 0.9);
+      line-height: 1;
+    }
+    .banner-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 35;
+      background: rgba(12, 10, 8, 0.95);
+      border: 4px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px 34px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.85), 0 0 40px rgba(255,204,41,0.55);
+      pointer-events: none;
+      animation: strikeSlam 0.25s ease-out;
+    }
+    .banner-overlay-title {
+      font-family: var(--font-dot);
+      font-size: clamp(1.5rem, 4vw, 3.1rem);
+      color: var(--eggcrate-amber);
+      letter-spacing: 2px;
+      text-shadow: 0 0 14px var(--eggcrate-glow);
+    }
+    .banner-overlay-sub {
+      font-size: clamp(0.95rem, 2vw, 1.4rem);
+      font-weight: 800;
+      color: #fff;
+      margin-top: 6px;
+    }
+
+    /* ================= HOST CONTROLLER ================= */
+    .host-shell {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--panel-dark);
+      color: #f8fafc;
+    }
+    .host-header {
+      padding: 9px 12px;
+      background: #020617;
+      border-bottom: 1px solid var(--panel-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .host-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #020617;
+      border-bottom: 1px solid var(--panel-border);
+      flex-shrink: 0;
+    }
+    .host-tab-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      padding: 10px 4px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 3px solid transparent;
+    }
+    .host-tab-btn.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+      background: rgba(255,204,41,0.06);
+    }
+    .host-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 11px;
+    }
+    .host-section {
+      background: rgba(255,255,255,0.035);
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 11px;
+      margin-bottom: 10px;
+    }
+    .host-section-title {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+    .host-ans-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      margin-bottom: 6px;
+      border-radius: 8px;
+      border: 1.5px solid #2563eb;
+      background: #0b1647;
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-align: left;
+    }
+    .host-ans-btn.revealed {
+      background: rgba(22, 163, 74, 0.22);
+      border-color: #22c55e;
+      color: #bbf7d0;
+    }
+    .host-ans-pts {
+      background: #020617;
+      color: var(--gold);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 0.84rem;
+      flex-shrink: 0;
+    }
+    .fm-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 6px 0 8px;
+    }
+    .fm-chip {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .fm-chip:hover { border-color: var(--gold); color: var(--gold); }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .toggle-row:last-child { border-bottom: none; }
+    .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; inset: 0; background: #334155; border-radius: 999px; transition: 0.2s; cursor: pointer; }
+    .slider::before { content: ""; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+    .switch input:checked + .slider { background: #22c55e; }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    /* ================= PLAYER BUZZER ================= */
+    #view-buzzer {
+      height: 100%;
+      width: 100%;
+      background: radial-gradient(circle at top, var(--wall-top) 0%, #241003 85%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+    .buzzer-card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 3px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px 20px;
+    }
+    .big-buzz-btn {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      border: 8px solid #fff;
+      background: radial-gradient(circle at 35% 30%, #ef4444 0%, #b91c1c 65%, #7f1d1d 100%);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 2.3rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      box-shadow: 0 12px 30px rgba(220, 38, 38, 0.55), inset 0 4px 10px rgba(255,255,255,0.3);
+      margin: 22px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s;
+    }
+    .big-buzz-btn:active:not(:disabled) { transform: scale(0.94); }
+    .big-buzz-btn:disabled { background: #334155; border-color: #64748b; color: #94a3b8; box-shadow: none; cursor: not-allowed; }
+    .big-buzz-btn.won { background: radial-gradient(circle at 35% 30%, #22c55e 0%, #15803d 70%); box-shadow: 0 0 36px rgba(34,197,94,0.85); }
+
+    /* ================= MODALS & TOAST ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      background: rgba(2, 6, 23, 0.86);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 500px;
+      background: #0f172a;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 22px;
+      color: #f8fafc;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      border: 1.5px solid var(--gold);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      z-index: 999;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.65);
+    }
+
+    /* COMPACT RESPONSIVE ADJUSTMENTS FOR SPLIT MODE OR NARROW SCREENS */
+    @media (max-width: 760px) {
+      .board-stage { padding: 6px 12px; }
+      .classic-middle-row {
+        grid-template-columns: minmax(86px, 20%) minmax(0, 1fr) minmax(86px, 20%);
+      }
+      .score-wing { padding: 12px 5px; }
+      .score-wing.left { margin-right: -4px; padding-right: 7px; }
+      .score-wing.right { margin-left: -4px; padding-left: 7px; }
+      .classic-gold-board { grid-template-columns: 22px minmax(0, 1fr) 22px; padding: 5px 4px; gap: 4px; }
+      .vertical-banner span { font-size: 0.72rem; -webkit-text-stroke: 0.7px #4d2606; }
+    }
+  </style>
+</head>
+<body class="theme-classic">
+
+  <!-- ================= LAUNCH HUB ================= -->
+  <div id="view-hub">
+    <div id="hub-snow" class="snow-layer"></div>
+    <div class="hub-card">
+      <div class="hub-logo-box">
+        <div class="hub-title">FAMILY FEUD</div>
+        <div class="hub-sub">Classic 1976 Studio Edition</div>
+      </div>
+
+      <div class="sync-banner">
+        <div>
+          <span id="hub-sync-dot" class="status-dot"></span>
+          <strong id="hub-sync-text">Local Offline Mode</strong>
+        </div>
+        <button class="btn btn-dark btn-sm" onclick="openFirebaseModal()">Cloud Sync Setup</button>
+      </div>
+
+      <div class="hub-grid">
+        <div class="field-box">
+          <label class="field-label" for="hub-room-input">4-Letter Room Code (Editable)</label>
+          <div class="room-row">
+            <input id="hub-room-input" class="room-input" maxlength="4" value="FEUD" autocomplete="off" />
+            <button class="btn btn-dark btn-sm" onclick="rollRoomCode()">New</button>
+          </div>
+        </div>
+
+        <div class="field-box">
+          <label class="field-label" for="hub-pack-select">Survey Database Pack</label>
+          <select id="hub-pack-select" class="select-input" onchange="onHubPackChange(this.value)"></select>
+        </div>
+      </div>
+
+      <div class="field-box">
+        <span class="field-label">Visual Theme (Live Switchable)</span>
+        <div class="pill-row" id="hub-theme-pills">
+          <button class="pill-btn active" data-theme="classic" onclick="setTheme('classic')">Classic 1976 Studio</button>
+          <button class="pill-btn" data-theme="christmas" onclick="setTheme('christmas')">Christmas Edition</button>
+        </div>
+      </div>
+
+      <div class="launch-grid">
+        <button class="btn btn-gold" onclick="launchMode('split')">Split Test Mode (Board + Phone)</button>
+        <button class="btn btn-blue" onclick="launchMode('board')">Projector Board</button>
+        <button class="btn btn-emerald" onclick="promptHostLaunch()">Phone Host Controller</button>
+        <button class="btn btn-purple" onclick="launchMode('buzzer')">Player Buzzer</button>
+      </div>
+
+      <div class="hub-footer">
+        <button class="btn btn-dark btn-sm" onclick="triggerCsvUpload()">Upload Custom CSV</button>
+        <button class="btn btn-dark btn-sm" onclick="downloadBlankTemplate()">Download Blank CSV Template</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SINGLE BOARD VIEW ================= -->
+  <div id="view-board" class="hidden" style="height:100%;width:100%;"></div>
+
+  <!-- ================= SINGLE HOST VIEW ================= -->
+  <div id="view-host" class="hidden" style="height:100%;width:100%;"></div>
+
+  <!-- ================= SPLIT TEST VIEW ================= -->
+  <div id="view-split" class="hidden">
+    <div id="split-board-mount" class="split-board-pane"></div>
+    <div id="split-host-mount" class="split-host-pane"></div>
+  </div>
+
+  <!-- ================= PLAYER BUZZER VIEW ================= -->
+  <div id="view-buzzer" class="hidden">
+    <div class="buzzer-card">
+      <div style="font-family:var(--font-dot);font-size:1.75rem;color:var(--eggcrate-amber);text-shadow:0 0 12px var(--eggcrate-glow);">FAMILY FEUD</div>
+      <div style="font-size:0.84rem;color:#94a3b8;margin-top:4px;">Room <strong id="buzzer-room-label" style="color:var(--gold);"></strong></div>
+
+      <div style="margin-top:16px;text-align:left;">
+        <label class="field-label" for="buzzer-team-select">Select Your Family / Team</label>
+        <select id="buzzer-team-select" class="select-input"></select>
+      </div>
+
+      <button id="big-buzz-btn" class="big-buzz-btn" onclick="pressBuzzer()" disabled>LOCKED</button>
+      <div id="buzzer-status-text" style="font-size:0.92rem;font-weight:700;color:#cbd5e1;min-height:24px;"></div>
+
+      <div style="margin-top:18px;">
+        <button class="btn btn-dark btn-sm" onclick="goHome()">Back to Hub</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PIN MODAL ================= -->
+  <div id="pin-modal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:360px;text-align:center;">
+      <div class="modal-title">Host Passcode</div>
+      <p style="font-size:0.86rem;color:#94a3b8;margin-bottom:14px;">Enter the host PIN to open the survey answer controller.</p>
+      <input id="pin-input" type="password" inputmode="numeric" class="text-input" style="text-align:center;font-size:1.5rem;letter-spacing:8px;margin-bottom:12px;" placeholder="****" onkeydown="if(event.key==='Enter')submitPin()" />
+      <div id="pin-error" style="color:#f87171;font-size:0.82rem;font-weight:700;min-height:18px;margin-bottom:10px;"></div>
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <button class="btn btn-dark" onclick="closePinModal()">Cancel</button>
+        <button class="btn btn-gold" onclick="submitPin()">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FIREBASE MODAL ================= -->
+  <div id="firebase-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-title">Cloud Sync Setup (Firebase)</div>
+      <p style="font-size:0.84rem;color:#cbd5e1;line-height:1.45;margin-bottom:12px;">
+        Paste the exact same Firebase config object from your Jeopardy setup. Family Feud automatically uses the separate <strong>feud_rooms</strong> path in your Realtime Database.
+      </p>
+      <textarea id="firebase-json-input" class="text-input" rows="7" placeholder='{"apiKey":"...","authDomain":"...","databaseURL":"https://your-project-default-rtdb.firebaseio.com","projectId":"...","appId":"..."}'></textarea>
+      <div id="firebase-modal-msg" style="font-size:0.8rem;margin-top:8px;min-height:18px;color:#86efac;"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap;">
+        <button class="btn btn-red btn-sm" onclick="clearFirebaseConfig()">Disconnect / Offline</button>
+        <button class="btn btn-dark btn-sm" onclick="closeFirebaseModal()">Close</button>
+        <button class="btn btn-gold btn-sm" onclick="saveFirebaseConfig()">Save & Connect</button>
+      </div>
+    </div>
+  </div>
+
+  <input id="csv-file-input" type="file" accept=".csv,text/csv" class="hidden" onchange="handleCsvFile(event)" />
+  <input id="mp3-file-input" type="file" accept="audio/*" class="hidden" onchange="handleMp3File(event)" />
+  <audio id="custom-theme-audio" preload="auto" loop></audio>
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    /* =========================================================================
+       APP CONFIGURATION
+       1. Change hostPin to any passcode you want.
+       2. Paste your existing Firebase config inside firebaseConfig (the exact
+          same 8 lines from your Jeopardy index.html) before pushing to GitHub.
+       3. Audio files (Family Feud Theme Song.m4a, family-feud-good-answer.mp3,
+          and family-feud-wrong-answer-buzzer.mp3) load directly from your repo
+          with automatic built-in synth fallbacks if played offline.
+       ========================================================================= */
+    const APP_CONFIG = {
+      hostPin: "1234",
+      customThemeUrl: "Family Feud Theme Song.m4a",
+      firebaseConfig: {
+        apiKey: "AIzaSyAcqI63yBMe1i6QNn0xViqZwNm8LP1NlC4",
+        authDomain: "jeopardy-b793a.firebaseapp.com",
+        databaseURL: "https://jeopardy-b793a-default-rtdb.firebaseio.com",
+        projectId: "jeopardy-b793a",
+        storageBucket: "jeopardy-b793a.firebasestorage.app",
+        messagingSenderId: "184042624842",
+        appId: "1:184042624842:web:2f34c949182ff3aae593b3",
+        measurementId: "G-KWYYWK3581"
+      }
+    };
+
+    /* ================= BUILT-IN SURVEY PACKS (60 MAIN + 30 FAST MONEY) ================= */
+    const BUILT_IN_PACKS = [{"id": "feud-christmas", "title": "Christmas & Holiday", "main": [{"roundNum": 1, "multiplier": 1, "question": "Name something people put on top of a Christmas tree.", "answers": [{"text": "Star", "points": 48}, {"text": "Angel", "points": 39}, {"text": "Bow / Ribbon", "points": 7}, {"text": "Santa Hat", "points": 4}, {"text": "Snowflake", "points": 2}]}, {"roundNum": 2, "multiplier": 1, "question": "Name a classic Christmas movie families watch every year.", "answers": [{"text": "Home Alone", "points": 28}, {"text": "Elf", "points": 24}, {"text": "A Christmas Story", "points": 17}, {"text": "It's a Wonderful Life", "points": 13}, {"text": "The Grinch", "points": 10}, {"text": "A Charlie Brown Christmas", "points": 5}, {"text": "White Christmas", "points": 3}]}, {"roundNum": 3, "multiplier": 2, "question": "Name a food or treat you almost only eat at Christmas.", "answers": [{"text": "Eggnog", "points": 27}, {"text": "Candy Canes", "points": 23}, {"text": "Gingerbread Cookies", "points": 18}, {"text": "Fruitcake", "points": 14}, {"text": "Peppermint Bark", "points": 10}, {"text": "Figgy / Plum Pudding", "points": 5}, {"text": "Yule Log Cake", "points": 3}]}, {"roundNum": 4, "multiplier": 3, "question": "Name something that can go wrong on Christmas morning.", "answers": [{"text": "Forgot Batteries", "points": 31}, {"text": "Wrong Size / Gift", "points": 22}, {"text": "Burnt Breakfast / Dinner", "points": 16}, {"text": "Pet Ruins Tree / Gifts", "points": 12}, {"text": "Kids Wake Up Too Early", "points": 10}, {"text": "Power Goes Out", "points": 5}, {"text": "Missing Gift Tag", "points": 4}]}, {"roundNum": 5, "multiplier": 1, "question": "Name one of Santa's reindeer.", "answers": [{"text": "Rudolph", "points": 34}, {"text": "Dasher", "points": 19}, {"text": "Dancer", "points": 14}, {"text": "Prancer", "points": 11}, {"text": "Vixen", "points": 8}, {"text": "Comet", "points": 6}, {"text": "Cupid", "points": 4}, {"text": "Donner / Blitzen", "points": 4}]}, {"roundNum": 6, "multiplier": 1, "question": "Name a gift people secretly re-gift to someone else.", "answers": [{"text": "Fruitcake", "points": 29}, {"text": "Scented Candles", "points": 22}, {"text": "Coffee Mug", "points": 18}, {"text": "Ugly Sweater / Socks", "points": 14}, {"text": "Gift Card", "points": 10}, {"text": "Bath / Lotion Set", "points": 7}]}, {"roundNum": 7, "multiplier": 2, "question": "Name a Christmas carol everyone knows the words to.", "answers": [{"text": "Jingle Bells", "points": 30}, {"text": "Silent Night", "points": 24}, {"text": "Rudolph the Red-Nosed Reindeer", "points": 16}, {"text": "Joy to the World", "points": 12}, {"text": "Deck the Halls", "points": 9}, {"text": "We Wish You a Merry Christmas", "points": 6}, {"text": "O Holy Night", "points": 3}]}, {"roundNum": 8, "multiplier": 2, "question": "Name something you find inside a Christmas stocking.", "answers": [{"text": "Candy / Chocolate", "points": 36}, {"text": "Socks", "points": 21}, {"text": "Orange / Fruit", "points": 14}, {"text": "Gift Cards", "points": 12}, {"text": "Small Toys", "points": 9}, {"text": "Toothbrush / Lip Balm", "points": 5}, {"text": "Coal", "points": 3}]}, {"roundNum": 9, "multiplier": 3, "question": "Name something people do on Christmas Eve.", "answers": [{"text": "Go to Church / Candlelight Service", "points": 29}, {"text": "Open One Present", "points": 22}, {"text": "Leave Milk & Cookies for Santa", "points": 18}, {"text": "Watch Christmas Movies", "points": 14}, {"text": "Wrap Last-Minute Gifts", "points": 11}, {"text": "Drive Around to See Lights", "points": 6}]}, {"roundNum": 10, "multiplier": 3, "question": "Name something found in a Nativity scene.", "answers": [{"text": "Baby Jesus", "points": 32}, {"text": "Mary", "points": 18}, {"text": "Joseph", "points": 14}, {"text": "Manger / Stable", "points": 12}, {"text": "Wise Men", "points": 10}, {"text": "Shepherds", "points": 7}, {"text": "Animals / Sheep / Donkey", "points": 4}, {"text": "Angel / Star", "points": 3}]}], "fastMoney": [{"question": "Name a color associated with Christmas.", "answers": [{"text": "Red", "points": 45}, {"text": "Green", "points": 36}, {"text": "Gold", "points": 10}, {"text": "White", "points": 6}, {"text": "Silver", "points": 3}]}, {"question": "Name something you hang on a Christmas tree.", "answers": [{"text": "Ornaments", "points": 42}, {"text": "Lights", "points": 28}, {"text": "Tinsel", "points": 14}, {"text": "Candy Canes", "points": 10}, {"text": "Garland", "points": 6}]}, {"question": "Name a drink people enjoy on a cold December night.", "answers": [{"text": "Hot Chocolate", "points": 52}, {"text": "Eggnog", "points": 22}, {"text": "Apple Cider", "points": 14}, {"text": "Coffee", "points": 8}, {"text": "Tea", "points": 4}]}, {"question": "Name something you need to wrap a Christmas present.", "answers": [{"text": "Wrapping Paper", "points": 44}, {"text": "Tape", "points": 31}, {"text": "Scissors", "points": 14}, {"text": "Ribbon / Bow", "points": 7}, {"text": "Gift Tag", "points": 4}]}, {"question": "Name a word that comes after 'Christmas'.", "answers": [{"text": "Tree", "points": 39}, {"text": "Eve", "points": 26}, {"text": "Day", "points": 14}, {"text": "Lights", "points": 11}, {"text": "Carols", "points": 6}, {"text": "Morning", "points": 4}]}]}, {"id": "feud-family", "title": "Family-Friendly", "main": [{"roundNum": 1, "multiplier": 1, "question": "Name something kids always ask for on a long road trip.", "answers": [{"text": "Snacks / Food", "points": 36}, {"text": "Bathroom Break", "points": 28}, {"text": "Are We There Yet?", "points": 17}, {"text": "Wi-Fi / Screen Time", "points": 10}, {"text": "Drink / Water", "points": 6}, {"text": "A Souvenir", "points": 3}]}, {"roundNum": 2, "multiplier": 1, "question": "Name a chore nobody in the house wants to do.", "answers": [{"text": "Clean the Bathroom", "points": 31}, {"text": "Wash Dishes", "points": 24}, {"text": "Take Out Trash", "points": 18}, {"text": "Fold Laundry", "points": 14}, {"text": "Vacuum / Mop", "points": 8}, {"text": "Mow the Lawn", "points": 5}]}, {"roundNum": 3, "multiplier": 2, "question": "Name a topping almost everyone likes on pizza.", "answers": [{"text": "Pepperoni", "points": 41}, {"text": "Extra Cheese", "points": 25}, {"text": "Sausage", "points": 14}, {"text": "Mushrooms", "points": 8}, {"text": "Bacon", "points": 6}, {"text": "Ham / Pineapple", "points": 4}, {"text": "Peppers", "points": 2}]}, {"roundNum": 4, "multiplier": 3, "question": "Name something parents always lose right before leaving the house.", "answers": [{"text": "Car Keys", "points": 44}, {"text": "Phone", "points": 24}, {"text": "Wallet / Purse", "points": 14}, {"text": "Shoes", "points": 8}, {"text": "Sunglasses", "points": 6}, {"text": "Kids' Homework / Backpack", "points": 4}]}, {"roundNum": 5, "multiplier": 1, "question": "Name a classic board game that can start a friendly family argument.", "answers": [{"text": "Monopoly", "points": 46}, {"text": "Uno", "points": 21}, {"text": "Risk", "points": 12}, {"text": "Sorry!", "points": 9}, {"text": "Scrabble", "points": 7}, {"text": "Clue", "points": 5}]}, {"roundNum": 6, "multiplier": 1, "question": "Name something you bring to the beach.", "answers": [{"text": "Towel", "points": 33}, {"text": "Sunscreen", "points": 27}, {"text": "Umbrella / Tent", "points": 14}, {"text": "Cooler / Snacks", "points": 11}, {"text": "Beach Chairs", "points": 9}, {"text": "Sunglasses", "points": 6}]}, {"roundNum": 7, "multiplier": 2, "question": "Name an animal you might see at a petting zoo.", "answers": [{"text": "Goat", "points": 42}, {"text": "Sheep / Lamb", "points": 21}, {"text": "Pig", "points": 14}, {"text": "Rabbit / Bunny", "points": 11}, {"text": "Pony / Donkey", "points": 7}, {"text": "Chicken / Duck", "points": 5}]}, {"roundNum": 8, "multiplier": 2, "question": "Name something people forget to pack for vacation.", "answers": [{"text": "Toothbrush", "points": 35}, {"text": "Phone Charger", "points": 26}, {"text": "Socks / Underwear", "points": 15}, {"text": "Sunscreen", "points": 10}, {"text": "Pajamas", "points": 8}, {"text": "Swimsuit", "points": 6}]}, {"roundNum": 9, "multiplier": 3, "question": "Name a breakfast food kids love on Saturday morning.", "answers": [{"text": "Pancakes", "points": 34}, {"text": "Waffles", "points": 22}, {"text": "Cereal", "points": 18}, {"text": "Bacon", "points": 13}, {"text": "French Toast", "points": 8}, {"text": "Donuts", "points": 5}]}, {"roundNum": 10, "multiplier": 3, "question": "Name something you hear a dad say at a restaurant.", "answers": [{"text": "We Have Food at Home", "points": 30}, {"text": "Check the Bill / Too Expensive", "points": 24}, {"text": "Water Is Fine", "points": 18}, {"text": "Do You Need a Box?", "points": 13}, {"text": "Dad Joke to the Server", "points": 9}, {"text": "Let's Beat the Rush", "points": 6}]}], "fastMoney": [{"question": "Name a flavor of ice cream.", "answers": [{"text": "Chocolate", "points": 38}, {"text": "Vanilla", "points": 32}, {"text": "Strawberry", "points": 14}, {"text": "Cookies & Cream", "points": 10}, {"text": "Mint Chocolate Chip", "points": 6}]}, {"question": "Name a popular household pet.", "answers": [{"text": "Dog", "points": 54}, {"text": "Cat", "points": 32}, {"text": "Fish", "points": 7}, {"text": "Hamster", "points": 4}, {"text": "Bird", "points": 3}]}, {"question": "Name a sport played with a round ball.", "answers": [{"text": "Basketball", "points": 36}, {"text": "Soccer", "points": 30}, {"text": "Baseball", "points": 18}, {"text": "Volleyball", "points": 9}, {"text": "Tennis", "points": 7}]}, {"question": "Name something you see in the sky at night.", "answers": [{"text": "Stars", "points": 46}, {"text": "Moon", "points": 40}, {"text": "Airplane", "points": 8}, {"text": "Clouds", "points": 4}, {"text": "Shooting Star", "points": 2}]}, {"question": "Name a room in a house.", "answers": [{"text": "Kitchen", "points": 37}, {"text": "Living Room", "points": 28}, {"text": "Bedroom", "points": 20}, {"text": "Bathroom", "points": 11}, {"text": "Garage", "points": 4}]}]}, {"id": "feud-church", "title": "Church Group", "main": [{"roundNum": 1, "multiplier": 1, "question": "Name a dish you are guaranteed to see at a church potluck.", "answers": [{"text": "Fried Chicken", "points": 29}, {"text": "Potato Salad", "points": 22}, {"text": "Mac and Cheese", "points": 17}, {"text": "Casserole", "points": 14}, {"text": "Deviled Eggs", "points": 9}, {"text": "Banana Pudding / Dessert", "points": 6}, {"text": "Sweet Tea", "points": 3}]}, {"roundNum": 2, "multiplier": 1, "question": "Name a famous Bible story taught in almost every Sunday School class.", "answers": [{"text": "Noah's Ark", "points": 31}, {"text": "David and Goliath", "points": 26}, {"text": "Jonah and the Whale", "points": 16}, {"text": "Daniel in the Lions' Den", "points": 13}, {"text": "The Nativity / Birth of Jesus", "points": 9}, {"text": "Creation", "points": 5}]}, {"roundNum": 3, "multiplier": 2, "question": "Name something people do right before church starts.", "answers": [{"text": "Grab Coffee / Donuts", "points": 32}, {"text": "Find a Seat", "points": 24}, {"text": "Greet Friends / Shake Hands", "points": 18}, {"text": "Silence Their Phone", "points": 12}, {"text": "Drop Kids at Nursery", "points": 9}, {"text": "Read the Bulletin", "points": 5}]}, {"roundNum": 4, "multiplier": 3, "question": "Name a classic hymn nearly everyone in the congregation knows.", "answers": [{"text": "Amazing Grace", "points": 44}, {"text": "How Great Thou Art", "points": 21}, {"text": "It Is Well With My Soul", "points": 14}, {"text": "Victory in Jesus", "points": 10}, {"text": "Great Is Thy Faithfulness", "points": 7}, {"text": "Holy, Holy, Holy", "points": 4}]}, {"roundNum": 5, "multiplier": 1, "question": "Name a book of the Bible people can easily find without the table of contents.", "answers": [{"text": "Genesis", "points": 36}, {"text": "Psalms", "points": 25}, {"text": "Revelation", "points": 18}, {"text": "Matthew", "points": 11}, {"text": "John", "points": 6}, {"text": "Proverbs", "points": 4}]}, {"roundNum": 6, "multiplier": 1, "question": "Name something you always find in a church pew rack.", "answers": [{"text": "Hymnal", "points": 34}, {"text": "Bible", "points": 28}, {"text": "Offering Envelopes", "points": 17}, {"text": "Mini Pencils", "points": 12}, {"text": "Visitor / Prayer Cards", "points": 6}, {"text": "Tissues / Candy Wrappers", "points": 3}]}, {"roundNum": 7, "multiplier": 2, "question": "Name a job or ministry volunteers serve in on Sunday morning.", "answers": [{"text": "Usher / Greeter", "points": 31}, {"text": "Choir / Worship Team", "points": 24}, {"text": "Children's Ministry / Nursery", "points": 20}, {"text": "Sound / Tech Booth", "points": 13}, {"text": "Sunday School Teacher", "points": 8}, {"text": "Coffee / Hospitality", "points": 4}]}, {"roundNum": 8, "multiplier": 2, "question": "Name an excuse someone gives for being late to church.", "answers": [{"text": "Kids Wouldn't Get Ready", "points": 37}, {"text": "Overslept", "points": 26}, {"text": "Traffic / Parking", "points": 15}, {"text": "Couldn't Find Shoes / Clothes", "points": 11}, {"text": "Stopped for Coffee", "points": 7}, {"text": "Time Change", "points": 4}]}, {"roundNum": 9, "multiplier": 3, "question": "Name one of the twelve disciples of Jesus.", "answers": [{"text": "Peter", "points": 33}, {"text": "John", "points": 21}, {"text": "Judas", "points": 16}, {"text": "Matthew", "points": 12}, {"text": "James", "points": 8}, {"text": "Thomas", "points": 6}, {"text": "Andrew", "points": 4}]}, {"roundNum": 10, "multiplier": 3, "question": "Name something a pastor says right before closing a sermon.", "answers": [{"text": "In Closing / Finally", "points": 34}, {"text": "Let Us Pray", "points": 27}, {"text": "Bow Your Heads", "points": 16}, {"text": "Please Stand", "points": 11}, {"text": "One Last Point", "points": 8}, {"text": "Amen", "points": 4}]}], "fastMoney": [{"question": "Name a fruit of the Spirit from Galatians 5.", "answers": [{"text": "Love", "points": 42}, {"text": "Joy", "points": 24}, {"text": "Peace", "points": 18}, {"text": "Patience", "points": 10}, {"text": "Kindness", "points": 6}]}, {"question": "Name an animal mentioned in the Bible.", "answers": [{"text": "Sheep / Lamb", "points": 39}, {"text": "Lion", "points": 23}, {"text": "Donkey", "points": 16}, {"text": "Dove", "points": 13}, {"text": "Whale / Great Fish", "points": 9}]}, {"question": "Name a season or holiday on the church calendar.", "answers": [{"text": "Christmas", "points": 46}, {"text": "Easter", "points": 38}, {"text": "Advent", "points": 8}, {"text": "Lent", "points": 5}, {"text": "Pentecost", "points": 3}]}, {"question": "Name a place people go to eat right after Sunday morning church.", "answers": [{"text": "Cracker Barrel", "points": 31}, {"text": "Mexican Restaurant", "points": 26}, {"text": "Home / Potluck", "points": 19}, {"text": "Buffet / Cafeteria", "points": 14}, {"text": "BBQ / Burgers", "points": 10}]}, {"question": "Name an instrument commonly played in church worship.", "answers": [{"text": "Piano", "points": 44}, {"text": "Guitar", "points": 25}, {"text": "Organ", "points": 16}, {"text": "Drums", "points": 10}, {"text": "Violin", "points": 5}]}]}, {"id": "feud-music-students", "title": "Music Students", "main": [{"roundNum": 1, "multiplier": 1, "question": "Name something every music major carries in their backpack.", "answers": [{"text": "Pencil", "points": 32}, {"text": "Sheet Music / Folder", "points": 25}, {"text": "Metronome / Tuner", "points": 16}, {"text": "Water Bottle", "points": 12}, {"text": "Staff Paper / Notebook", "points": 9}, {"text": "iPad / Charger", "points": 6}]}, {"roundNum": 2, "multiplier": 1, "question": "Name an excuse a music student gives for not practicing enough.", "answers": [{"text": "Too Much Homework / Exams", "points": 33}, {"text": "No Open Practice Rooms", "points": 24}, {"text": "Sick / Tired", "points": 16}, {"text": "Reed / String / Instrument Issue", "points": 13}, {"text": "Rehearsal Ran Late", "points": 9}, {"text": "Forgot My Music", "points": 5}]}, {"roundNum": 3, "multiplier": 2, "question": "Name a class music majors either love or dread taking.", "answers": [{"text": "Music Theory", "points": 34}, {"text": "Aural Skills / Ear Training", "points": 27}, {"text": "Music History", "points": 18}, {"text": "Class Piano", "points": 12}, {"text": "Conducting", "points": 6}, {"text": "Recital Attendance", "points": 3}]}, {"roundNum": 4, "multiplier": 3, "question": "Name something you hear echoing down the practice room hallway.", "answers": [{"text": "Scales / Arpeggios", "points": 31}, {"text": "Singing / Vocal Warmups", "points": 25}, {"text": "Piano", "points": 17}, {"text": "Trumpet / Brass", "points": 12}, {"text": "Metronome Clicking", "points": 9}, {"text": "Same Measure Over and Over", "points": 6}]}, {"roundNum": 5, "multiplier": 1, "question": "Name something a band or choir director says in almost every rehearsal.", "answers": [{"text": "Watch the Conductor", "points": 29}, {"text": "Play / Sing in Tune", "points": 23}, {"text": "One More Time", "points": 19}, {"text": "Bring a Pencil", "points": 14}, {"text": "Check Your Dynamics", "points": 9}, {"text": "Take It From the Top", "points": 6}]}, {"roundNum": 6, "multiplier": 1, "question": "Name an item students panic about forgetting on concert night.", "answers": [{"text": "Sheet Music / Black Folder", "points": 33}, {"text": "Concert Black Shoes / Socks", "points": 26}, {"text": "Reeds / Mouthpiece / Bow", "points": 19}, {"text": "Instrument", "points": 12}, {"text": "Bow Tie / Tie", "points": 6}, {"text": "Water / Throat Lozenges", "points": 4}]}, {"roundNum": 7, "multiplier": 2, "question": "Name a classic composer every music student studies.", "answers": [{"text": "Beethoven", "points": 31}, {"text": "Mozart", "points": 28}, {"text": "Bach", "points": 22}, {"text": "Chopin", "points": 8}, {"text": "Tchaikovsky", "points": 6}, {"text": "Haydn / Brahms", "points": 5}]}, {"roundNum": 8, "multiplier": 2, "question": "Name something a student writes on their sheet music with a pencil.", "answers": [{"text": "Fingerings / Slide Positions", "points": 28}, {"text": "Dynamics (f, p, cresc.)", "points": 24}, {"text": "Breath Marks / Bowings", "points": 20}, {"text": "Eyeglasses / Watch Conductor", "points": 15}, {"text": "Accidentals / Sharps & Flats", "points": 9}, {"text": "Measure Numbers / Cuts", "points": 4}]}, {"roundNum": 9, "multiplier": 3, "question": "Name a sign that jury week is right around the corner.", "answers": [{"text": "Practice Rooms Are All Full", "points": 35}, {"text": "Lots of Coffee / Energy Drinks", "points": 24}, {"text": "Practicing Scales Nonstop", "points": 17}, {"text": "Dressing Up / Dress Rehearsals", "points": 12}, {"text": "Accompanist Panic", "points": 8}, {"text": "No Sleep", "points": 4}]}, {"roundNum": 10, "multiplier": 3, "question": "Name a musical term written in Italian.", "answers": [{"text": "Forte", "points": 30}, {"text": "Piano", "points": 25}, {"text": "Allegro", "points": 17}, {"text": "Crescendo", "points": 13}, {"text": "Staccato", "points": 9}, {"text": "Fermata / Rubato", "points": 6}]}], "fastMoney": [{"question": "Name a clef used in music notation.", "answers": [{"text": "Treble Clef", "points": 54}, {"text": "Bass Clef", "points": 34}, {"text": "Alto Clef", "points": 7}, {"text": "Tenor Clef", "points": 4}, {"text": "Percussion Clef", "points": 1}]}, {"question": "Name an instrument in the brass family.", "answers": [{"text": "Trumpet", "points": 45}, {"text": "Trombone", "points": 24}, {"text": "French Horn", "points": 16}, {"text": "Tuba", "points": 11}, {"text": "Euphonium", "points": 4}]}, {"question": "Name a common time signature.", "answers": [{"text": "4/4", "points": 58}, {"text": "3/4", "points": 24}, {"text": "6/8", "points": 10}, {"text": "2/4", "points": 6}, {"text": "2/2", "points": 2}]}, {"question": "Name a syllable in solfege.", "answers": [{"text": "Do", "points": 49}, {"text": "Re", "points": 18}, {"text": "Mi", "points": 13}, {"text": "Sol", "points": 11}, {"text": "Fa / La / Ti", "points": 9}]}, {"question": "Name a voice part in a standard four-part choir.", "answers": [{"text": "Soprano", "points": 38}, {"text": "Alto", "points": 26}, {"text": "Tenor", "points": 21}, {"text": "Bass", "points": 15}]}]}, {"id": "feud-musicians", "title": "Musicians & Gig Life", "main": [{"roundNum": 1, "multiplier": 1, "question": "Name something that can go wrong during a live performance.", "answers": [{"text": "Microphone / Audio Feedback", "points": 29}, {"text": "Forgetting Lyrics / Notes", "points": 24}, {"text": "Broken String / Bad Reed", "points": 19}, {"text": "Sheet Music Blows Away / Falls", "points": 13}, {"text": "Out of Tune", "points": 9}, {"text": "Power / Tech Failure", "points": 6}]}, {"roundNum": 2, "multiplier": 1, "question": "Name something a musician keeps in their instrument case or gig bag.", "answers": [{"text": "Extra Strings / Reeds", "points": 28}, {"text": "Tuner", "points": 23}, {"text": "Valve Oil / Rosin / Cork Grease", "points": 19}, {"text": "Cables / Picks", "points": 14}, {"text": "Cleaning Cloth", "points": 10}, {"text": "Pencils / Business Cards", "points": 6}]}, {"roundNum": 3, "multiplier": 2, "question": "Name a song cover bands get requested to play way too often.", "answers": [{"text": "Sweet Caroline", "points": 27}, {"text": "Free Bird", "points": 23}, {"text": "Don't Stop Believin'", "points": 19}, {"text": "Wonderwall", "points": 14}, {"text": "Wagon Wheel", "points": 10}, {"text": "Uptown Funk / Sweet Home Alabama", "points": 7}]}, {"roundNum": 4, "multiplier": 3, "question": "Name something musicians always complain about at a gig.", "answers": [{"text": "Sound / Monitor Mix", "points": 31}, {"text": "Pay / Exposure", "points": 24}, {"text": "Load-In / Parking / Stairs", "points": 19}, {"text": "Drummer Playing Too Loud", "points": 12}, {"text": "Cramped Stage Space", "points": 9}, {"text": "Late Start Time", "points": 5}]}, {"roundNum": 5, "multiplier": 1, "question": "Name something a sound engineer says during soundcheck.", "answers": [{"text": "Check One, Two", "points": 38}, {"text": "Turn Down Your Amp", "points": 23}, {"text": "Play Something Together", "points": 16}, {"text": "Need More in the Monitors?", "points": 13}, {"text": "Don't Tap the Mic", "points": 6}, {"text": "We'll Fix It in the Mix", "points": 4}]}, {"roundNum": 6, "multiplier": 1, "question": "Name an instrument that is a pain to haul up a flight of stairs.", "answers": [{"text": "Piano / Heavy Keyboard", "points": 34}, {"text": "Drum Kit", "points": 26}, {"text": "Tuba / Sousaphone", "points": 16}, {"text": "Double Bass", "points": 12}, {"text": "Harp", "points": 8}, {"text": "Guitar Amp / PA Speaker", "points": 4}]}, {"roundNum": 7, "multiplier": 2, "question": "Name a famous classical piece even non-musicians recognize immediately.", "answers": [{"text": "Beethoven's 5th Symphony", "points": 32}, {"text": "Fur Elise", "points": 23}, {"text": "Canon in D", "points": 16}, {"text": "The Nutcracker", "points": 12}, {"text": "Ode to Joy", "points": 10}, {"text": "William Tell Overture", "points": 7}]}, {"roundNum": 8, "multiplier": 2, "question": "Name a percussion instrument besides a standard drum.", "answers": [{"text": "Cymbals", "points": 29}, {"text": "Triangle", "points": 22}, {"text": "Tambourine", "points": 19}, {"text": "Xylophone / Marimba", "points": 14}, {"text": "Cowbell", "points": 10}, {"text": "Timpani / Bell Kit", "points": 6}]}, {"roundNum": 9, "multiplier": 3, "question": "Name a section of the orchestra or band that loves playing loud.", "answers": [{"text": "Trumpets", "points": 35}, {"text": "Percussion / Drums", "points": 29}, {"text": "Trombones", "points": 18}, {"text": "Saxophones", "points": 10}, {"text": "Tubas", "points": 5}, {"text": "French Horns", "points": 3}]}, {"roundNum": 10, "multiplier": 3, "question": "Name a piece of gear you plug into a mixing board or stage box.", "answers": [{"text": "Microphone", "points": 38}, {"text": "Guitar / DI Box", "points": 24}, {"text": "Keyboard", "points": 18}, {"text": "In-Ear Monitors / Wedges", "points": 11}, {"text": "Laptop / Tracks", "points": 6}, {"text": "Bass", "points": 3}]}], "fastMoney": [{"question": "Name a woodwind instrument.", "answers": [{"text": "Clarinet", "points": 34}, {"text": "Flute", "points": 31}, {"text": "Saxophone", "points": 22}, {"text": "Oboe", "points": 8}, {"text": "Bassoon", "points": 5}]}, {"question": "Name a key signature musicians love to play in.", "answers": [{"text": "C Major", "points": 44}, {"text": "B-Flat Major", "points": 26}, {"text": "G Major", "points": 15}, {"text": "F Major", "points": 10}, {"text": "D Major", "points": 5}]}, {"question": "Name a famous band from the 1960s, 70s, or 80s.", "answers": [{"text": "The Beatles", "points": 43}, {"text": "Queen", "points": 21}, {"text": "Rolling Stones", "points": 15}, {"text": "Journey", "points": 12}, {"text": "Fleetwood Mac", "points": 9}]}, {"question": "Name something you see on a concert stage.", "answers": [{"text": "Microphones", "points": 36}, {"text": "Music Stands", "points": 25}, {"text": "Speakers / Monitors", "points": 18}, {"text": "Stage Lights", "points": 13}, {"text": "Cables", "points": 8}]}, {"question": "Name a word used to describe tempo.", "answers": [{"text": "Fast / Allegro", "points": 39}, {"text": "Slow / Adagio", "points": 28}, {"text": "Medium / Moderato", "points": 17}, {"text": "Accelerando", "points": 9}, {"text": "Largo / Presto", "points": 7}]}]}, {"id": "feud-general", "title": "Classic Gameshow General", "main": [{"roundNum": 1, "multiplier": 1, "question": "Name something people do the very first minute after waking up.", "answers": [{"text": "Check Their Phone", "points": 38}, {"text": "Use the Bathroom", "points": 24}, {"text": "Hit Snooze", "points": 17}, {"text": "Stretch / Yawn", "points": 11}, {"text": "Make Coffee", "points": 7}, {"text": "Brush Teeth", "points": 3}]}, {"roundNum": 2, "multiplier": 1, "question": "Name a place where you are supposed to be quiet.", "answers": [{"text": "Library", "points": 43}, {"text": "Movie Theater", "points": 24}, {"text": "Church", "points": 16}, {"text": "Hospital", "points": 9}, {"text": "Museum", "points": 5}, {"text": "Classroom / Exam", "points": 3}]}, {"roundNum": 3, "multiplier": 2, "question": "Name something people buy even though they already have plenty at home.", "answers": [{"text": "Shoes", "points": 28}, {"text": "Coffee Mugs", "points": 21}, {"text": "Clothes / T-Shirts", "points": 18}, {"text": "Pens", "points": 14}, {"text": "Books", "points": 11}, {"text": "Reusable Bags / Tupperware", "points": 8}]}, {"roundNum": 4, "multiplier": 3, "question": "Name a reason someone might call in sick to work when they are not actually sick.", "answers": [{"text": "Wanted a Day Off / Mental Health", "points": 32}, {"text": "Vacation / Long Weekend", "points": 24}, {"text": "Job Interview", "points": 18}, {"text": "Big Game / Concert", "points": 13}, {"text": "Overslept", "points": 8}, {"text": "Nice Weather", "points": 5}]}, {"roundNum": 5, "multiplier": 1, "question": "Name something you find in the glove compartment of a car.", "answers": [{"text": "Registration / Insurance", "points": 37}, {"text": "Napkins", "points": 23}, {"text": "Owner's Manual", "points": 16}, {"text": "Flashlight", "points": 11}, {"text": "Pens / Tire Gauge", "points": 8}, {"text": "Sunglasses", "points": 5}]}, {"roundNum": 6, "multiplier": 1, "question": "Name a fruit that is red.", "answers": [{"text": "Apple", "points": 41}, {"text": "Strawberry", "points": 30}, {"text": "Cherry", "points": 15}, {"text": "Raspberry", "points": 8}, {"text": "Watermelon", "points": 4}, {"text": "Pomegranate", "points": 2}]}, {"roundNum": 7, "multiplier": 2, "question": "Name something people check twice before going to bed.", "answers": [{"text": "Door Locks", "points": 42}, {"text": "Alarm Clock", "points": 26}, {"text": "Phone / Messages", "points": 14}, {"text": "Stove / Lights", "points": 11}, {"text": "Kids / Pets", "points": 7}]}, {"roundNum": 8, "multiplier": 2, "question": "Name a profession where people wear a uniform.", "answers": [{"text": "Police Officer", "points": 32}, {"text": "Firefighter", "points": 21}, {"text": "Nurse / Doctor", "points": 18}, {"text": "Military", "points": 14}, {"text": "Pilot", "points": 9}, {"text": "Delivery Driver / Mail Carrier", "points": 6}]}, {"roundNum": 9, "multiplier": 3, "question": "Name something that gets more expensive every single year.", "answers": [{"text": "Groceries / Food", "points": 36}, {"text": "Gas", "points": 23}, {"text": "Housing / Rent", "points": 18}, {"text": "Cars", "points": 11}, {"text": "College Tuition", "points": 7}, {"text": "Concert / Movie Tickets", "points": 5}]}, {"roundNum": 10, "multiplier": 3, "question": "Name something people try to fix with duct tape.", "answers": [{"text": "Car Bumper / Mirror", "points": 28}, {"text": "Pipes / Leaks", "points": 22}, {"text": "Broken Chair / Furniture", "points": 18}, {"text": "Shoes", "points": 13}, {"text": "Torn Hose / Cord", "points": 11}, {"text": "Suitcase / Box", "points": 8}]}], "fastMoney": [{"question": "Name a month with 31 days.", "answers": [{"text": "January", "points": 36}, {"text": "December", "points": 24}, {"text": "July", "points": 17}, {"text": "October", "points": 13}, {"text": "August", "points": 10}]}, {"question": "Name something you spread on toast.", "answers": [{"text": "Butter", "points": 47}, {"text": "Peanut Butter", "points": 25}, {"text": "Jam / Jelly", "points": 19}, {"text": "Cream Cheese", "points": 6}, {"text": "Honey", "points": 3}]}, {"question": "Name a major U.S. city people love to visit.", "answers": [{"text": "New York City", "points": 42}, {"text": "Orlando", "points": 21}, {"text": "Chicago", "points": 15}, {"text": "Nashville", "points": 12}, {"text": "Los Angeles", "points": 10}]}, {"question": "Name something you keep in your kitchen junk drawer.", "answers": [{"text": "Batteries", "points": 31}, {"text": "Rubber Bands", "points": 24}, {"text": "Tape", "points": 19}, {"text": "Scissors", "points": 15}, {"text": "Pens / Takeout Menus", "points": 11}]}, {"question": "Name an animal that moves very slowly.", "answers": [{"text": "Turtle", "points": 44}, {"text": "Sloth", "points": 31}, {"text": "Snail", "points": 21}, {"text": "Koala", "points": 4}]}]}];
+
+    /* ================= STATE ================= */
+    let allPacks = BUILT_IN_PACKS.map(p => JSON.parse(JSON.stringify(p)));
+    let currentMode = "hub"; // hub | board | host | split | buzzer
+    let hostTab = "play";    // play | fastmoney | packs | settings
+    let roomCode = randomRoomCode();
+    let soundEnabled = true;
+    let customAudioUrl = APP_CONFIG.customThemeUrl || "";
+
+    let fbDb = null;
+    let fbStateRef = null;
+    let fbBuzzRef = null;
+    let cloudConnected = false;
+    let bcChannel = null;
+    let audioCtx = null;
+    let themeLoopHandle = null;
+    let themePlaying = false;
+    let fmTimerHandle = null;
+    let overlayTimerHandle = null;
+
+    // Local animation trackers so re-renders never replay old animations
+    let lastAnimatedFlipTs = 0;
+    let lastAnimatedSpinTs = 0;
+    let prevDisplayedVals = { t0: 0, t1: 0, bank: 0 };
+
+    function createEmptyFastMoney() {
+      const makeSlots = () => [0,1,2,3,4].map(() => ({ text: "", points: 0, textShown: false, ptsShown: false }));
+      return {
+        p1: makeSlots(),
+        p2: makeSlots(),
+        hideP1: false,
+        activePlayer: 1,
+        timerSeconds: 20,
+        timerRunning: false,
+        timerEnd: 0,
+        dupFlashTs: 0,
+        celebrate200: false
+      };
+    }
+
+    function createInitialState(packId) {
+      const id = packId || allPacks[0].id;
+      const pack = allPacks.find(p => p.id === id) || allPacks[0];
+      const firstMult = (pack.main && pack.main[0] && pack.main[0].multiplier) ? pack.main[0].multiplier : 1;
+      return {
+        version: 2,
+        updatedAt: Date.now(),
+        packId: id,
+        customPack: null,
+        theme: "classic", // classic | christmas
+        gamePhase: "main", // main | fastmoney
+        titleScreen: false, // true = classic revolved "FAMILY FEUD" dot-matrix wall
+        spinDir: "",
+        spinTs: 0,
+        lastFlipKey: "",
+        lastFlipTs: 0,
+        surveyIndex: 0,
+        multiplier: firstMult,
+        showPromptOnBoard: true,
+        revealed: {},
+        roundAwarded: false,
+        roundWinnerText: "",
+        roundWinnerTs: 0,
+        controllingTeam: -1,
+        strikes: 0,
+        strikeOverlay: { count: 0, ts: 0 },
+        teams: [
+          { name: "Family 1", score: 0 },
+          { name: "Family 2", score: 0 }
+        ],
+        buzzersEnabled: false,
+        buzzersOpen: false,
+        buzzWinner: null,
+        fastMoney: createEmptyFastMoney(),
+        lastSound: null
+      };
+    }
+
+    let state = createInitialState(allPacks[0].id);
+
+    /* ================= UTILITIES ================= */
+    function randomRoomCode() {
+      const letters = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+      let out = "";
+      for (let i = 0; i < 4; i++) out += letters[Math.floor(Math.random() * letters.length)];
+      return out;
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    function getActivePack() {
+      if (state.customPack && state.packId === state.customPack.id) return state.customPack;
+      return allPacks.find(p => p.id === state.packId) || allPacks[0];
+    }
+
+    function getCurrentSurvey() {
+      const pack = getActivePack();
+      const idx = Math.max(0, Math.min(state.surveyIndex || 0, (pack.main || []).length - 1));
+      return (pack.main && pack.main[idx]) ? pack.main[idx] : { roundNum: 1, multiplier: 1, question: "No survey loaded.", answers: [] };
+    }
+
+    function getRoundBank() {
+      const survey = getCurrentSurvey();
+      let sum = 0;
+      (survey.answers || []).forEach((ans, i) => {
+        if (state.revealed && state.revealed[String(i)] === "scored") {
+          sum += Number(ans.points) || 0;
+        }
+      });
+      return sum * (Number(state.multiplier) || 1);
+    }
+
+    function getFastMoneyTotal() {
+      let total = 0;
+      const fm = state.fastMoney || createEmptyFastMoney();
+      ["p1", "p2"].forEach(k => {
+        (fm[k] || []).forEach(slot => {
+          if (slot && slot.ptsShown) total += Number(slot.points) || 0;
+        });
+      });
+      return total;
+    }
+
+    function applyThemeClass() {
+      document.body.classList.toggle("theme-christmas", state.theme === "christmas");
+      document.body.classList.toggle("theme-classic", state.theme !== "christmas");
+    }
+
+    function buildSnowflakesHtml() {
+      let html = "";
+      for (let i = 0; i < 24; i++) {
+        const left = (i * 4.3 + (i % 3) * 1.7) % 98;
+        const dur = 6 + (i % 7) * 1.4;
+        const delay = (i % 9) * 0.85;
+        const size = 10 + (i % 4) * 4;
+        html += `<span class="snowflake" style="left:${left}%;font-size:${size}px;animation-duration:${dur}s;animation-delay:-${delay}s;">*</span>`;
+      }
+      return html;
+    }
+
+    function buildWingBulbs(count, offset, pos) {
+      let out = `<div class="wing-bulbs ${pos}">`;
+      for (let i = 0; i < count; i++) {
+        const idx = i + offset;
+        const xmas = idx % 3 === 1 ? "xr" : (idx % 3 === 2 ? "xg" : "");
+        out += `<span class="studio-bulb p${idx % 3} ${xmas}"></span>`;
+      }
+      out += `</div>`;
+      return out;
+    }
+
+    function buildVerticalBanner(word) {
+      return `<div class="vertical-banner">${word.split("").map(ch => `<span>${ch}</span>`).join("")}</div>`;
+    }
+
+    function animateEggcrateRoll(elId, fromVal, toVal) {
+      const el = document.getElementById(elId);
+      if (!el || fromVal === toVal) return;
+      const start = performance.now();
+      const duration = 520;
+      function step(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const current = Math.round(fromVal + (toVal - fromVal) * eased);
+        const target = document.getElementById(elId);
+        if (!target) return;
+        target.textContent = current;
+        if (t < 1) requestAnimationFrame(step);
+      }
+      el.textContent = fromVal;
+      requestAnimationFrame(step);
+    }
+
+    /* ================= WEB AUDIO THEME SONG & SFX ================= */
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playOsc(freq, start, dur, type, vol, slideTo) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + start;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(vol || 0.16, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.03);
+    }
+
+    function playNoiseHit(start, dur, vol, hpFreq) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const bufferSize = Math.floor(ctx.sampleRate * dur);
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "highpass";
+      filter.frequency.value = hpFreq || 1800;
+      const gain = ctx.createGain();
+      const now = ctx.currentTime + start;
+      gain.gain.setValueAtTime(vol || 0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(now);
+    }
+
+    function playClip(uri, fallbackFn) {
+      try {
+        const inst = new Audio(uri);
+        inst.volume = 1.0;
+        const p = inst.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => { if (fallbackFn) fallbackFn(); });
+        }
+      } catch (e) {
+        if (fallbackFn) fallbackFn();
+      }
+    }
+
+    function playBell() {
+      playClip(SFX_GOOD_URI, playSynthBell);
+    }
+
+    function playBuzzer(duration) {
+      playClip(SFX_WRONG_URI, () => playSynthBuzzer(duration));
+    }
+
+    function playSynthBell() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const base = 1174.66;
+      const partials = [
+        { ratio: 1.0,  gain: 0.28, decay: 1.25 },
+        { ratio: 2.0,  gain: 0.16, decay: 0.85 },
+        { ratio: 2.76, gain: 0.14, decay: 0.55 },
+        { ratio: 4.07, gain: 0.08, decay: 0.32 },
+        { ratio: 5.40, gain: 0.05, decay: 0.18 }
+      ];
+      partials.forEach(p => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(base * p.ratio, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(p.gain, now + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + p.decay);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + p.decay + 0.03);
+      });
+    }
+
+    function playSynthBuzzer(duration) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const dur = duration || 0.52;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(680, now);
+      filter.Q.setValueAtTime(1.1, now);
+
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.001, now);
+      master.gain.linearRampToValueAtTime(0.32, now + 0.012);
+      master.gain.setValueAtTime(0.30, now + dur - 0.05);
+      master.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+      filter.connect(master);
+      master.connect(ctx.destination);
+
+      const freqs = [
+        { f: 92,  t: "sawtooth", g: 0.35 },
+        { f: 98,  t: "square",   g: 0.28 },
+        { f: 141, t: "sawtooth", g: 0.22 },
+        { f: 147, t: "square",   g: 0.18 }
+      ];
+      freqs.forEach(item => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = item.t;
+        osc.frequency.setValueAtTime(item.f, now);
+        g.gain.setValueAtTime(item.g, now);
+        osc.connect(g);
+        g.connect(filter);
+        osc.start(now);
+        osc.stop(now + dur + 0.03);
+      });
+    }
+
+    function playLocalSound(name) {
+      if (!soundEnabled) return;
+      if (name === "ding") {
+        playBell();
+      } else if (name === "strike") {
+        playBuzzer(0.55);
+      } else if (name === "boardSpin") {
+        // Subtle mechanical studio wall whoosh
+        playNoiseHit(0, 0.28, 0.07, 420);
+        playOsc(210, 0, 0.24, "triangle", 0.07, 340);
+      } else if (name === "duplicate") {
+        playOsc(155, 0, 0.16, "sawtooth", 0.2);
+        playOsc(163, 0, 0.16, "square", 0.14);
+        playOsc(132, 0.21, 0.24, "sawtooth", 0.22);
+        playOsc(139, 0.21, 0.24, "square", 0.15);
+      } else if (name === "buzzIn") {
+        playOsc(659.25, 0, 0.09, "triangle", 0.22);
+        playOsc(987.77, 0.06, 0.22, "triangle", 0.24);
+      } else if (name === "fmPoint") {
+        playOsc(880, 0, 0.12, "triangle", 0.2);
+        playOsc(1174.66, 0.06, 0.18, "sine", 0.18);
+      } else if (name === "fmZero") {
+        playBuzzer(0.38);
+      } else if (name === "timesUp") {
+        playOsc(220, 0, 0.65, "sawtooth", 0.2);
+        playOsc(229, 0, 0.65, "square", 0.14);
+      } else if (name === "winRound") {
+        const chord = [523.25, 659.25, 783.99, 1046.5];
+        chord.forEach((f, i) => playOsc(f, i * 0.08, 0.36, "sawtooth", 0.11));
+        [523.25, 659.25, 783.99, 1046.5].forEach(f => playOsc(f, 0.36, 0.55, "triangle", 0.12));
+      } else if (name === "themeStart") {
+        startThemeMusic();
+      } else if (name === "themeStop") {
+        stopThemeMusic();
+      }
+    }
+
+    function startThemeMusic() {
+      stopThemeMusic();
+      if (!soundEnabled) return;
+      themePlaying = true;
+      const srcUrl = customAudioUrl || THEME_AUDIO_URI;
+      if (srcUrl) {
+        const audio = document.getElementById("custom-theme-audio");
+        if (audio.src !== srcUrl) audio.src = srcUrl;
+        audio.currentTime = 0;
+        audio.play().catch(() => startFunkFeudTheme());
+        return;
+      }
+      startFunkFeudTheme();
+    }
+
+    function startFunkFeudTheme() {
+      const stepMs = 127;
+      const bass = [
+        98, 0, 98, 117, 131, 0, 147, 0, 98, 0, 147, 131, 117, 0, 110, 0,
+        131, 0, 131, 147, 165, 0, 175, 0, 147, 0, 131, 117, 98, 0, 117, 0
+      ];
+      const brass = [
+        392, 0, 0, 466, 523, 0, 587, 0, 0, 0, 587, 0, 523, 466, 392, 0,
+        523, 0, 0, 587, 659, 0, 698, 0, 587, 0, 523, 0, 466, 0, 392, 0
+      ];
+      let step = 0;
+      function grooveTick() {
+        const i = step % 32;
+        if (bass[i]) {
+          playOsc(bass[i], 0, 0.11, "sawtooth", 0.13);
+          playOsc(bass[i] * 0.5, 0, 0.11, "sine", 0.14);
+        }
+        if (brass[i]) {
+          playOsc(brass[i], 0, 0.16, "sawtooth", 0.08);
+          playOsc(brass[i] * 1.25, 0, 0.14, "triangle", 0.07);
+        }
+        const beat16 = step % 16;
+        if (beat16 === 0 || beat16 === 6 || beat16 === 8 || beat16 === 14) {
+          playOsc(135, 0, 0.09, "sine", 0.2, 42);
+        }
+        if (beat16 === 4 || beat16 === 12) {
+          playNoiseHit(0, 0.09, 0.11, 1100);
+        }
+        if (beat16 % 2 === 0) {
+          playNoiseHit(0, 0.035, 0.035, 6500);
+        }
+        step++;
+      }
+      grooveTick();
+      themeLoopHandle = setInterval(grooveTick, stepMs);
+    }
+
+    function stopThemeMusic() {
+      themePlaying = false;
+      if (themeLoopHandle) { clearInterval(themeLoopHandle); themeLoopHandle = null; }
+      const audio = document.getElementById("custom-theme-audio");
+      if (audio) { audio.pause(); audio.currentTime = 0; }
+    }
+
+    /* ================= SYNC ENGINE (FIREBASE feud_rooms + LOCAL OFFLINE) ================= */
+    function getSavedFirebaseConfig() {
+      try {
+        const raw = localStorage.getItem("feud_firebase_config") || localStorage.getItem("jeopardy_firebase_config");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.databaseURL) return parsed;
+        }
+      } catch (e) {}
+      if (APP_CONFIG.firebaseConfig && APP_CONFIG.firebaseConfig.databaseURL) {
+        return APP_CONFIG.firebaseConfig;
+      }
+      return null;
+    }
+
+    function initSyncForRoom(code) {
+      roomCode = (code || "FEUD").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4) || "FEUD";
+      const roomInput = document.getElementById("hub-room-input");
+      if (roomInput) roomInput.value = roomCode;
+
+      if (bcChannel) { try { bcChannel.close(); } catch (e) {} }
+      if (typeof BroadcastChannel !== "undefined") {
+        bcChannel = new BroadcastChannel("feud_room_" + roomCode);
+        bcChannel.onmessage = (ev) => {
+          if (ev.data && ev.data.type === "state") applyIncomingState(ev.data.payload);
+          else if (ev.data && ev.data.type === "buzz") handleIncomingBuzzLocal(ev.data.payload);
+        };
+      }
+
+      if (fbStateRef) { try { fbStateRef.off(); } catch (e) {} fbStateRef = null; }
+      if (fbBuzzRef) { try { fbBuzzRef.off(); } catch (e) {} fbBuzzRef = null; }
+      cloudConnected = false;
+
+      const fbCfg = getSavedFirebaseConfig();
+      if (fbCfg && fbCfg.databaseURL && typeof firebase !== "undefined") {
+        try {
+          if (!firebase.apps.length) firebase.initializeApp(fbCfg);
+          fbDb = firebase.database();
+          fbStateRef = fbDb.ref("feud_rooms/" + roomCode + "/state");
+          fbBuzzRef = fbDb.ref("feud_rooms/" + roomCode + "/buzz");
+          cloudConnected = true;
+
+          fbStateRef.on("value", (snap) => {
+            const val = snap.val();
+            if (val) applyIncomingState(val);
+          });
+          fbBuzzRef.on("value", (snap) => {
+            const val = snap.val();
+            if (val && state.buzzersEnabled && state.buzzersOpen && !state.buzzWinner) {
+              state.buzzWinner = val;
+              playLocalSound("buzzIn");
+              renderAll();
+            } else if (!val && state.buzzWinner) {
+              state.buzzWinner = null;
+              renderAll();
+            }
+          });
+        } catch (err) {
+          console.warn("Firebase fallback to local:", err);
+          cloudConnected = false;
+        }
+      }
+
+      if (!cloudConnected) {
+        try {
+          const cached = localStorage.getItem("feud_state_" + roomCode);
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (parsed && parsed.packId) applyIncomingState(parsed);
+          }
+        } catch (e) {}
+      }
+
+      updateSyncIndicators();
+      renderAll();
+    }
+
+    function updateSyncIndicators() {
+      const dot = document.getElementById("hub-sync-dot");
+      const txt = document.getElementById("hub-sync-text");
+      if (dot && txt) {
+        if (cloudConnected) {
+          dot.classList.add("cloud");
+          txt.textContent = "Firebase Cloud Sync Active (feud_rooms)";
+        } else {
+          dot.classList.remove("cloud");
+          txt.textContent = "Local Offline Mode (Dual-Window & Split Ready)";
+        }
+      }
+    }
+
+    function broadcastState(soundName) {
+      state.updatedAt = Date.now();
+      if (soundName) {
+        state.lastSound = { name: soundName, ts: Date.now() };
+        playLocalSound(soundName);
+      }
+      const cleanPayload = JSON.parse(JSON.stringify(state));
+      try { localStorage.setItem("feud_state_" + roomCode, JSON.stringify(cleanPayload)); } catch (e) {}
+      if (bcChannel) { try { bcChannel.postMessage({ type: "state", payload: cleanPayload }); } catch (e) {} }
+      if (cloudConnected && fbStateRef) {
+        fbStateRef.set(cleanPayload).catch(err => console.warn("Firebase write error:", err));
+      }
+      renderAll();
+    }
+
+    let lastPlayedSoundTs = 0;
+    function applyIncomingState(incoming) {
+      if (!incoming) return;
+      state = Object.assign(createInitialState(incoming.packId), incoming);
+      if (!state.revealed) state.revealed = {};
+      if (!state.teams || state.teams.length !== 2) {
+        state.teams = [{ name: "Family 1", score: 0 }, { name: "Family 2", score: 0 }];
+      }
+      if (!state.strikeOverlay) state.strikeOverlay = { count: 0, ts: 0 };
+      if (!state.fastMoney) state.fastMoney = createEmptyFastMoney();
+      if (!state.fastMoney.p1) state.fastMoney.p1 = createEmptyFastMoney().p1;
+      if (!state.fastMoney.p2) state.fastMoney.p2 = createEmptyFastMoney().p2;
+      if (state.customPack && !allPacks.some(p => p.id === state.customPack.id)) {
+        allPacks.push(state.customPack);
+        populatePackDropdown();
+      }
+      applyThemeClass();
+      if (state.lastSound && state.lastSound.ts > lastPlayedSoundTs) {
+        lastPlayedSoundTs = state.lastSound.ts;
+        if (currentMode === "board") {
+          playLocalSound(state.lastSound.name);
+        }
+      }
+      renderAll();
+    }
+
+    window.addEventListener("storage", (ev) => {
+      if (ev.key === "feud_state_" + roomCode && ev.newValue) {
+        try { applyIncomingState(JSON.parse(ev.newValue)); } catch (e) {}
+      }
+    });
+
+    function handleIncomingBuzzLocal(payload) {
+      if (!state.buzzersEnabled || !state.buzzersOpen || state.buzzWinner) return;
+      state.buzzWinner = payload;
+      broadcastState("buzzIn");
+    }
+
+    /* ================= MAIN GAMEPLAY ACTIONS ================= */
+    function setTheme(themeName) {
+      state.theme = themeName === "christmas" ? "christmas" : "classic";
+      applyThemeClass();
+      document.querySelectorAll("#hub-theme-pills .pill-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.theme === state.theme);
+      });
+      broadcastState();
+    }
+
+    function toggleTitleScreen() {
+      state.titleScreen = !state.titleScreen;
+      state.spinDir = state.titleScreen ? "toTitle" : "toBoard";
+      state.spinTs = Date.now();
+      broadcastState("boardSpin");
+    }
+
+    function onHubPackChange(val) {
+      state.packId = val;
+      state.surveyIndex = 0;
+      const s = getCurrentSurvey();
+      state.multiplier = s.multiplier || 1;
+      state.revealed = {};
+      state.strikes = 0;
+      state.roundAwarded = false;
+      broadcastState();
+    }
+
+    function selectPack(packId) {
+      const keepTeams = state.teams.map(t => ({ name: t.name, score: 0 }));
+      const keepTheme = state.theme;
+      const keepBuzz = state.buzzersEnabled;
+      const foundCustom = (state.customPack && state.customPack.id === packId) ? state.customPack : null;
+      state = createInitialState(packId);
+      state.teams = keepTeams;
+      state.theme = keepTheme;
+      state.buzzersEnabled = keepBuzz;
+      state.customPack = foundCustom;
+      state.spinDir = "nextRound";
+      state.spinTs = Date.now();
+      clearBuzzNode();
+      broadcastState("boardSpin");
+      showToast("Loaded Pack: " + getActivePack().title);
+    }
+
+    function loadSurvey(idx) {
+      const pack = getActivePack();
+      if (!pack.main || !pack.main.length) return;
+      const clamped = (idx + pack.main.length) % pack.main.length;
+      state.gamePhase = "main";
+      state.titleScreen = false;
+      state.surveyIndex = clamped;
+      state.multiplier = pack.main[clamped].multiplier || 1;
+      state.revealed = {};
+      state.strikes = 0;
+      state.strikeOverlay = { count: 0, ts: 0 };
+      state.roundAwarded = false;
+      state.roundWinnerText = "";
+      state.roundWinnerTs = 0;
+      state.controllingTeam = -1;
+      state.buzzersOpen = false;
+      state.buzzWinner = null;
+      state.spinDir = "nextRound";
+      state.spinTs = Date.now();
+      clearBuzzNode();
+      broadcastState("boardSpin");
+    }
+
+    function setMultiplier(m) {
+      state.multiplier = m;
+      broadcastState();
+    }
+
+    function toggleAnswer(idx) {
+      if (state.titleScreen) return;
+      const key = String(idx);
+      if (state.revealed[key]) {
+        delete state.revealed[key];
+        broadcastState();
+      } else {
+        state.revealed[key] = state.roundAwarded ? "post" : "scored";
+        state.lastFlipKey = key;
+        state.lastFlipTs = Date.now();
+        broadcastState("ding");
+      }
+    }
+
+    function revealAllRemaining() {
+      const survey = getCurrentSurvey();
+      let anyNew = false;
+      (survey.answers || []).forEach((_, i) => {
+        const key = String(i);
+        if (!state.revealed[key]) {
+          state.revealed[key] = state.roundAwarded ? "post" : "scored";
+          anyNew = true;
+        }
+      });
+      if (anyNew) {
+        state.lastFlipKey = "ALL";
+        state.lastFlipTs = Date.now();
+      }
+      broadcastState("ding");
+    }
+
+    function triggerStrike() {
+      const next = Math.min(3, (state.strikes || 0) + 1);
+      state.strikes = next;
+      state.strikeOverlay = { count: next, ts: Date.now() };
+      broadcastState("strike");
+      scheduleOverlayClear();
+    }
+
+    function triggerStealMiss() {
+      state.strikeOverlay = { count: 1, ts: Date.now() };
+      broadcastState("strike");
+      scheduleOverlayClear();
+    }
+
+    function clearStrikes() {
+      state.strikes = 0;
+      state.strikeOverlay = { count: 0, ts: 0 };
+      broadcastState();
+    }
+
+    function scheduleOverlayClear() {
+      clearTimeout(overlayTimerHandle);
+      overlayTimerHandle = setTimeout(() => {
+        renderAll();
+      }, 1850);
+    }
+
+    function setControllingTeam(teamIdx) {
+      state.controllingTeam = teamIdx;
+      broadcastState();
+    }
+
+    function awardBankToTeam(teamIdx) {
+      const bank = getRoundBank();
+      if (bank <= 0 && !confirm("Round bank is 0. Award anyway?")) return;
+      state.teams[teamIdx].score += bank;
+      state.roundAwarded = true;
+      state.roundWinnerText = state.teams[teamIdx].name + " WINS " + bank + " POINTS!";
+      state.roundWinnerTs = Date.now();
+      state.buzzersOpen = false;
+      state.buzzWinner = null;
+      clearBuzzNode();
+      broadcastState("winRound");
+      setTimeout(() => renderAll(), 3400);
+    }
+
+    function toggleBuzzersOpen(open) {
+      state.buzzersOpen = open;
+      state.buzzWinner = null;
+      clearBuzzNode();
+      broadcastState();
+    }
+
+    function clearBuzzNode() {
+      if (cloudConnected && fbBuzzRef) fbBuzzRef.remove().catch(() => {});
+    }
+
+    function pressBuzzer() {
+      if (!state.buzzersEnabled || !state.buzzersOpen || state.buzzWinner) return;
+      const idx = parseInt(document.getElementById("buzzer-team-select").value, 10) || 0;
+      const payload = { teamIndex: idx, teamName: state.teams[idx].name, ts: Date.now() };
+      if (cloudConnected && fbBuzzRef) {
+        fbBuzzRef.transaction(curr => curr === null ? payload : undefined);
+      } else {
+        if (bcChannel) bcChannel.postMessage({ type: "buzz", payload });
+        handleIncomingBuzzLocal(payload);
+      }
+    }
+
+    /* ================= FAST MONEY ACTIONS ================= */
+    function switchGamePhase(phase) {
+      state.gamePhase = phase;
+      state.titleScreen = false;
+      state.spinDir = "nextRound";
+      state.spinTs = Date.now();
+      broadcastState("boardSpin");
+    }
+
+    function setFmPlayer(pNum) {
+      state.fastMoney.activePlayer = pNum;
+      state.fastMoney.timerRunning = false;
+      state.fastMoney.timerSeconds = pNum === 1 ? 20 : 25;
+      state.fastMoney.timerEnd = 0;
+      broadcastState();
+    }
+
+    function startFmTimer() {
+      const secs = Math.max(1, state.fastMoney.timerSeconds || (state.fastMoney.activePlayer === 1 ? 20 : 25));
+      state.fastMoney.timerRunning = true;
+      state.fastMoney.timerEnd = Date.now() + secs * 1000;
+      broadcastState();
+      runFmTimerLoop();
+    }
+
+    function pauseFmTimer() {
+      if (state.fastMoney.timerRunning && state.fastMoney.timerEnd) {
+        state.fastMoney.timerSeconds = Math.max(0, Math.ceil((state.fastMoney.timerEnd - Date.now()) / 1000));
+      }
+      state.fastMoney.timerRunning = false;
+      state.fastMoney.timerEnd = 0;
+      broadcastState();
+    }
+
+    function resetFmTimer(secs) {
+      state.fastMoney.timerRunning = false;
+      state.fastMoney.timerSeconds = secs;
+      state.fastMoney.timerEnd = 0;
+      broadcastState();
+    }
+
+    function runFmTimerLoop() {
+      clearInterval(fmTimerHandle);
+      fmTimerHandle = setInterval(() => {
+        const fm = state.fastMoney;
+        if (!fm || !fm.timerRunning || !fm.timerEnd) {
+          clearInterval(fmTimerHandle);
+          return;
+        }
+        const rem = Math.max(0, Math.ceil((fm.timerEnd - Date.now()) / 1000));
+        const el = document.getElementById("fm-timer-display");
+        if (el) {
+          el.textContent = rem + "s";
+          el.classList.toggle("urgent", rem <= 5);
+        }
+        if (rem <= 0) {
+          clearInterval(fmTimerHandle);
+          fm.timerRunning = false;
+          fm.timerSeconds = 0;
+          fm.timerEnd = 0;
+          playLocalSound("timesUp");
+          renderAll();
+        }
+      }, 200);
+    }
+
+    function setFmSlotData(pKey, qIdx, text, points) {
+      const slot = state.fastMoney[pKey][qIdx];
+      slot.text = text;
+      slot.points = Math.max(0, parseInt(points, 10) || 0);
+      broadcastState();
+    }
+
+    function pickFmChip(pKey, qIdx, aIdx) {
+      const pack = getActivePack();
+      const ans = pack.fastMoney && pack.fastMoney[qIdx] && pack.fastMoney[qIdx].answers[aIdx];
+      if (!ans) return;
+      setFmSlotData(pKey, qIdx, ans.text, ans.points);
+    }
+
+    function revealFmText(pKey, qIdx) {
+      const slot = state.fastMoney[pKey][qIdx];
+      slot.textShown = !slot.textShown;
+      broadcastState(slot.textShown ? "fmPoint" : null);
+    }
+
+    function revealFmPoints(pKey, qIdx) {
+      const slot = state.fastMoney[pKey][qIdx];
+      slot.ptsShown = !slot.ptsShown;
+      if (slot.ptsShown) slot.textShown = true;
+      const total = getFastMoneyTotal();
+      let snd = null;
+      if (slot.ptsShown) {
+        if (total >= 200 && !state.fastMoney.celebrate200) {
+          state.fastMoney.celebrate200 = true;
+          snd = "winRound";
+        } else {
+          snd = (Number(slot.points) || 0) > 0 ? "ding" : "fmZero";
+        }
+      } else if (total < 200) {
+        state.fastMoney.celebrate200 = false;
+      }
+      broadcastState(snd);
+    }
+
+    function triggerDuplicateBuzz() {
+      state.fastMoney.dupFlashTs = Date.now();
+      broadcastState("duplicate");
+      setTimeout(() => renderAll(), 1500);
+    }
+
+    function resetFastMoney() {
+      state.fastMoney = createEmptyFastMoney();
+      broadcastState();
+      showToast("Fast Money board cleared");
+    }
+
+    /* ================= CSV UPLOAD & TEMPLATE ================= */
+    function triggerCsvUpload() {
+      document.getElementById("csv-file-input").value = "";
+      document.getElementById("csv-file-input").click();
+    }
+
+    function parseCsvText(text) {
+      const rows = [];
+      let row = [], field = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (inQuotes) {
+          if (ch === '"') {
+            if (text[i+1] === '"') { field += '"'; i++; }
+            else inQuotes = false;
+          } else field += ch;
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === ",") { row.push(field); field = ""; }
+          else if (ch === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+          else if (ch !== "\r") field += ch;
+        }
+      }
+      if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
+      return rows.filter(r => r.some(c => c.trim() !== ""));
+    }
+
+    function handleCsvFile(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = parseCsvText(reader.result);
+          if (parsed.length < 2) throw new Error("CSV has no data rows.");
+          const headers = parsed[0].map(h => h.trim().toLowerCase());
+          const idx = name => headers.indexOf(name);
+          const iType = idx("type"), iRnum = idx("roundnum"), iMult = idx("multiplier"),
+                iQ = idx("question"), iA = idx("answer"), iP = idx("points");
+          if (iQ < 0 || iA < 0 || iP < 0) {
+            throw new Error("CSV must include Type, RoundNum, Multiplier, Question, Answer, Points columns.");
+          }
+          const mainMap = {}, mainOrder = [], fmMap = {}, fmOrder = [];
+          for (let i = 1; i < parsed.length; i++) {
+            const cols = parsed[i];
+            const type = iType >= 0 ? (cols[iType] || "Main").trim().toLowerCase() : "main";
+            const rnum = iRnum >= 0 ? (parseInt((cols[iRnum] || "1").trim(), 10) || 1) : 1;
+            const mult = iMult >= 0 ? (parseInt((cols[iMult] || "1").trim(), 10) || 1) : 1;
+            const q = (cols[iQ] || "").trim();
+            const a = (cols[iA] || "").trim();
+            const p = parseInt((cols[iP] || "0").trim(), 10) || 0;
+            if (!q || !a) continue;
+            if (type.startsWith("fast")) {
+              const key = rnum + "::" + q;
+              if (!fmMap[key]) { fmMap[key] = { question: q, answers: [] }; fmOrder.push(key); }
+              fmMap[key].answers.push({ text: a, points: p });
+            } else {
+              const key = rnum + "::" + q;
+              if (!mainMap[key]) { mainMap[key] = { roundNum: rnum, multiplier: mult, question: q, answers: [] }; mainOrder.push(key); }
+              mainMap[key].answers.push({ text: a, points: p });
+            }
+          }
+          const mainArr = mainOrder.map(k => {
+            mainMap[k].answers.sort((x,y) => y.points - x.points);
+            return mainMap[k];
+          });
+          const fmArr = fmOrder.map(k => {
+            fmMap[k].answers.sort((x,y) => y.points - x.points);
+            return fmMap[k];
+          });
+          while (fmArr.length < 5) {
+            fmArr.push(allPacks[0].fastMoney[fmArr.length]);
+          }
+          if (!mainArr.length) throw new Error("No Main survey rows found in CSV.");
+          const customId = "custom-" + Date.now();
+          const newPack = {
+            id: customId,
+            title: "Custom: " + file.name.replace(/\.csv$/i, ""),
+            main: mainArr,
+            fastMoney: fmArr.slice(0, 5)
+          };
+          allPacks.push(newPack);
+          populatePackDropdown();
+          state.customPack = newPack;
+          selectPack(customId);
+          state.customPack = newPack;
+          broadcastState();
+        } catch (err) {
+          alert("Could not load CSV: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function downloadBlankTemplate() {
+      const lines = [
+        "Type,RoundNum,Multiplier,Question,Answer,Points",
+        'Main,1,1,"Name a popular pizza topping.",Pepperoni,40',
+        'Main,1,1,"Name a popular pizza topping.",Cheese,30',
+        'Main,1,1,"Name a popular pizza topping.",Sausage,20',
+        'Main,1,1,"Name a popular pizza topping.",Mushrooms,10',
+        'Main,2,2,"Name something you bring to the beach.",Towel,45',
+        'Main,2,2,"Name something you bring to the beach.",Sunscreen,35',
+        'Main,2,2,"Name something you bring to the beach.",Sunglasses,20',
+        'FastMoney,1,1,"Name a flavor of ice cream.",Chocolate,45',
+        'FastMoney,1,1,"Name a flavor of ice cream.",Vanilla,35',
+        'FastMoney,1,1,"Name a flavor of ice cream.",Strawberry,20'
+      ];
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "family_feud_blank_template.csv";
+      a.click();
+    }
+
+    function handleMp3File(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      customAudioUrl = URL.createObjectURL(file);
+      showToast("Custom MP3 loaded: " + file.name);
+    }
+
+    /* ================= RENDERING ================= */
+    function renderAll() {
+      applyThemeClass();
+      if (currentMode === "board") {
+        renderBoardInto(document.getElementById("view-board"));
+      } else if (currentMode === "host") {
+        renderHostInto(document.getElementById("view-host"));
+      } else if (currentMode === "split") {
+        renderBoardInto(document.getElementById("split-board-mount"));
+        renderHostInto(document.getElementById("split-host-mount"));
+      } else if (currentMode === "buzzer") {
+        renderBuzzerView();
+      } else {
+        document.querySelectorAll("#hub-theme-pills .pill-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.theme === state.theme);
+        });
+        const sel = document.getElementById("hub-pack-select");
+        if (sel) sel.value = state.packId;
+      }
+    }
+
+    function renderBoardInto(container) {
+      if (!container) return;
+      const now = Date.now();
+      const showStrikeOverlay = state.strikeOverlay && state.strikeOverlay.count > 0 && (now - state.strikeOverlay.ts < 1800);
+      const showWinnerOverlay = state.roundWinnerText && state.roundWinnerTs && (now - state.roundWinnerTs < 3300);
+      const celebrateLights = showWinnerOverlay || (state.gamePhase === "fastmoney" && state.fastMoney.celebrate200);
+
+      const shouldAnimateFlip = state.lastFlipTs && state.lastFlipTs > lastAnimatedFlipTs && (now - state.lastFlipTs < 750);
+      const shouldAnimateSpin = state.spinTs && state.spinTs > lastAnimatedSpinTs && (now - state.spinTs < 1050);
+
+      let spinAnimClass = "";
+      if (shouldAnimateSpin) {
+        if (state.spinDir === "toTitle") spinAnimClass = "anim-to-title";
+        else if (state.spinDir === "toBoard") spinAnimClass = "anim-to-board";
+        else spinAnimClass = "anim-next-round";
+        lastAnimatedSpinTs = state.spinTs;
+      }
+
+      const survey = getCurrentSurvey();
+      const bank = getRoundBank();
+      let roundTag = "";
+      let headerText = "FAMILY FEUD";
+      let centerCabinetHtml = "";
+      let showDupOverlay = false;
+
+      if (state.titleScreen) {
+        roundTag = `<span class="mult-badge">TITLE SCREEN</span>`;
+        centerCabinetHtml = `
+          <div class="classic-title-wall eggcrate-mask" onclick="toggleTitleScreen()" title="Click to spin board open">
+            <div class="title-wall-big">&ldquo;FAMILY<br/>FEUD&rdquo;</div>
+            <div class="title-wall-hint">Click or Tap Host "Spin Board" to Reveal Round</div>
+          </div>`;
+      } else if (state.gamePhase === "fastmoney") {
+        const fm = state.fastMoney;
+        const total = getFastMoneyTotal();
+        const remSecs = fm.timerRunning && fm.timerEnd ? Math.max(0, Math.ceil((fm.timerEnd - now) / 1000)) : (fm.timerSeconds || 0);
+        showDupOverlay = fm.dupFlashTs && (now - fm.dupFlashTs < 1450);
+        roundTag = `<span class="mult-badge">FAST MONEY</span>`;
+        headerText = "FAST MONEY";
+
+        const renderCol = (pKey, title, showCurtain) => `
+          <div class="fm-col">
+            <div class="fm-col-header">${title}</div>
+            ${[0,1,2,3,4].map(i => {
+              const s = fm[pKey][i] || { text: "", points: 0, textShown: false, ptsShown: false };
+              return `
+                <div class="fm-row">
+                  <div class="fm-ans-cell">${s.textShown ? escapeHtml(s.text || "---") : ""}</div>
+                  <div class="fm-pts-cell">${s.ptsShown ? escapeHtml(s.points) : ""}</div>
+                </div>`;
+            }).join("")}
+            ${showCurtain ? `<div class="fm-curtain">PLAYER 1<br/>HIDDEN</div>` : ""}
+          </div>`;
+
+        centerCabinetHtml = `
+          <div class="classic-gold-board">
+            ${buildVerticalBanner("FAST")}
+            <div class="gold-board-core">
+              <div class="fm-board-inner">
+                <div class="fm-columns">
+                  ${renderCol("p1", "Player 1", fm.hideP1)}
+                  ${renderCol("p2", "Player 2", false)}
+                </div>
+                <div class="fm-footer-bar">
+                  <div>
+                    <div style="font-size:0.62rem;font-weight:800;color:#94a3b8;letter-spacing:1.2px;text-transform:uppercase;">TIMER (P${fm.activePlayer})</div>
+                    <div id="fm-timer-display" class="fm-timer-val ${remSecs <= 5 && fm.timerRunning ? "urgent" : ""}">${remSecs}s</div>
+                  </div>
+                  <div style="text-align:center;">
+                    ${total >= 200 ? `<div style="font-family:var(--font-dot);font-size:clamp(0.95rem,1.8vw,1.45rem);color:#4ade80;">200+ WIN!</div>` : `<div style="font-size:0.72rem;font-weight:800;color:#cbd5e1;letter-spacing:1px;">GOAL: 200</div>`}
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-size:0.62rem;font-weight:800;color:#94a3b8;letter-spacing:1.2px;text-transform:uppercase;">TOTAL</div>
+                    <div class="fm-total-val">${total}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            ${buildVerticalBanner("MONEY")}
+          </div>`;
+        if (fm.timerRunning) runFmTimerLoop();
+      } else {
+        const multWord = state.multiplier === 3 ? "TRIPLE" : (state.multiplier === 2 ? "DOUBLE" : "SINGLE");
+        roundTag = `<span class="mult-badge">${multWord} (${state.multiplier}X)</span>`;
+
+        let slotsHtml = "";
+        for (let i = 0; i < 8; i++) {
+          const ans = survey.answers && survey.answers[i];
+          if (!ans) {
+            slotsHtml += `
+              <div class="classic-slot unused">
+                <div class="slot-num-tab">${i + 1}</div>
+                <div class="slot-strip empty-x-strip"></div>
+              </div>`;
+          } else {
+            const isRev = !!(state.revealed && state.revealed[String(i)]);
+            const isJustFlipped = isRev && shouldAnimateFlip && (state.lastFlipKey === String(i) || state.lastFlipKey === "ALL");
+            slotsHtml += `
+              <div class="classic-slot" onclick="toggleAnswer(${i})">
+                <div class="slot-num-tab">${i + 1}</div>
+                ${isRev ? `
+                  <div class="slot-strip revealed-strip ${isJustFlipped ? "just-flipped" : ""}">
+                    <div class="ans-text">${escapeHtml(ans.text)}</div>
+                    <div class="ans-pts">${escapeHtml(ans.points)}</div>
+                  </div>` : `
+                  <div class="slot-strip hidden-strip">
+                    <div class="slot-dash-line"></div>
+                  </div>`}
+              </div>`;
+          }
+        }
+        if (shouldAnimateFlip) lastAnimatedFlipTs = state.lastFlipTs;
+
+        centerCabinetHtml = `
+          <div class="classic-gold-board">
+            ${buildVerticalBanner(multWord)}
+            <div class="gold-board-core">
+              <div class="feud-board-inner">${slotsHtml}</div>
+              <div class="gold-board-footer eggcrate-mask">
+                <div class="gbf-round">ROUND ${state.surveyIndex + 1} ${state.multiplier > 1 ? "(" + state.multiplier + "X)" : ""}</div>
+                <div class="gbf-bank">BANK: <span id="bank-val-main">${bank}</span></div>
+              </div>
+            </div>
+            ${buildVerticalBanner(multWord)}
+          </div>`;
+      }
+
+      const buildScoreWing = (idx, side) => {
+        const t = state.teams[idx];
+        const isCtrl = state.controllingTeam === idx;
+        const isBuzz = state.buzzWinner && state.buzzWinner.teamIndex === idx;
+        return `
+          <div class="score-wing ${side} ${isCtrl ? "active-team" : ""} ${isBuzz ? "buzzed" : ""}">
+            ${buildWingBulbs(6, idx, "top")}
+            <div class="eggcrate-score-box eggcrate-mask">
+              <div class="wing-team-name">${escapeHtml(t.name)}</div>
+              <div id="score-val-${idx}" class="wing-score-digits">${t.score}</div>
+              ${isBuzz ? `<div class="wing-status-pill">BUZZED IN!</div>` : (isCtrl ? `<div class="wing-status-pill">PLAYING</div>` : "")}
+            </div>
+            ${buildWingBulbs(6, idx + 1, "bottom")}
+          </div>`;
+      };
+
+      const strikeRackHtml = `
+        <div class="strike-rack">
+          ${[1,2,3].map(n => `<div class="strike-dot-box eggcrate-mask ${state.strikes >= n ? "lit" : ""}">X</div>`).join("")}
+        </div>`;
+
+      let strikeOverlayHtml = "";
+      if (showStrikeOverlay) {
+        let xs = "";
+        for (let i = 0; i < state.strikeOverlay.count; i++) xs += `<div class="big-red-x">X</div>`;
+        strikeOverlayHtml = `<div class="strike-overlay">${xs}</div>`;
+      }
+
+      const winnerOverlayHtml = showWinnerOverlay ? `
+        <div class="banner-overlay">
+          <div class="banner-overlay-title">ROUND WINNER!</div>
+          <div class="banner-overlay-sub">${escapeHtml(state.roundWinnerText)}</div>
+        </div>` : "";
+
+      const dupOverlayHtml = showDupOverlay ? `
+        <div class="banner-overlay" style="border-color:#ef4444;">
+          <div class="banner-overlay-title" style="color:#ef4444;">UH-UH! DUPLICATE!</div>
+          <div class="banner-overlay-sub">Try another answer!</div>
+        </div>` : "";
+
+      const promptBarHtml = (!state.titleScreen && state.gamePhase === "main" && state.showPromptOnBoard) ? `
+        <div class="prompt-strip">${escapeHtml(survey.question)}</div>` : "";
+
+      container.innerHTML = `
+        <div class="board-shell">
+          <div class="snow-layer">${buildSnowflakesHtml()}</div>
+          <div class="board-topbar">
+            <div class="board-brand">
+              <span>FAMILY FEUD</span>
+              ${roundTag}
+            </div>
+            <div class="board-meta">
+              <span class="room-badge">ROOM: ${escapeHtml(roomCode)}</span>
+              <button class="btn btn-dark btn-xs" onclick="toggleTitleScreen()">${state.titleScreen ? "Spin to Board" : "Spin to Title"}</button>
+              <button class="btn btn-dark btn-xs" onclick="setTheme(state.theme==='christmas' ? 'classic' : 'christmas')">${state.theme === "christmas" ? "Theme: Xmas" : "Theme: 1976"}</button>
+              <button class="btn btn-dark btn-xs" onclick="toggleThemeMusic()">${themePlaying ? "Stop Theme" : "Play Theme"}</button>
+              <button class="btn btn-dark btn-xs" onclick="toggleSound()">${soundEnabled ? "SFX: ON" : "SFX: OFF"}</button>
+              <button class="btn btn-dark btn-xs" onclick="toggleFullscreen()">Fullscreen</button>
+              <button class="btn btn-dark btn-xs" onclick="goHome()">Hub</button>
+            </div>
+          </div>
+
+          <div class="board-stage">
+            <div class="classic-rig ${celebrateLights ? "celebrate" : ""}">
+              <div class="classic-blue-oval"></div>
+
+              <div class="eggcrate-top-header eggcrate-mask">
+                <div class="eggcrate-title-text">${headerText}</div>
+              </div>
+
+              <div class="classic-middle-row">
+                ${buildScoreWing(0, "left")}
+                <div class="revolve-stage">
+                  <div class="revolve-unit ${spinAnimClass}">
+                    ${centerCabinetHtml}
+                  </div>
+                </div>
+                ${buildScoreWing(1, "right")}
+              </div>
+
+              <div class="classic-bottom-zone">
+                ${strikeRackHtml}
+                ${promptBarHtml}
+              </div>
+            </div>
+          </div>
+
+          ${strikeOverlayHtml}
+          ${winnerOverlayHtml}
+          ${dupOverlayHtml}
+        </div>`;
+
+      // Smooth classic eggcrate digit roll-up whenever scores or bank change
+      if (state.teams[0].score !== prevDisplayedVals.t0) {
+        animateEggcrateRoll("score-val-0", prevDisplayedVals.t0, state.teams[0].score);
+        prevDisplayedVals.t0 = state.teams[0].score;
+      }
+      if (state.teams[1].score !== prevDisplayedVals.t1) {
+        animateEggcrateRoll("score-val-1", prevDisplayedVals.t1, state.teams[1].score);
+        prevDisplayedVals.t1 = state.teams[1].score;
+      }
+      if (bank !== prevDisplayedVals.bank) {
+        animateEggcrateRoll("bank-val-main", prevDisplayedVals.bank, bank);
+        prevDisplayedVals.bank = bank;
+      }
+
+      const nextClearMs = [];
+      if (showStrikeOverlay) nextClearMs.push(1850 - (now - state.strikeOverlay.ts));
+      if (showWinnerOverlay) nextClearMs.push(3350 - (now - state.roundWinnerTs));
+      if (showDupOverlay) nextClearMs.push(1500 - (now - state.fastMoney.dupFlashTs));
+      if (nextClearMs.length > 0) {
+        const soonest = Math.max(80, Math.min(...nextClearMs));
+        clearTimeout(overlayTimerHandle);
+        overlayTimerHandle = setTimeout(() => renderAll(), soonest);
+      }
+    }
+
+    function renderHostInto(container) {
+      if (!container) return;
+      const pack = getActivePack();
+      let bodyHtml = "";
+
+      if (hostTab === "play") {
+        const survey = getCurrentSurvey();
+        const bank = getRoundBank();
+        const totalSurveys = (pack.main || []).length;
+
+        bodyHtml = `
+          <div class="host-section">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;">
+              <button class="btn btn-dark btn-xs" onclick="loadSurvey(state.surveyIndex - 1)">Prev</button>
+              <strong style="font-size:0.8rem;color:var(--gold);">Survey ${state.surveyIndex + 1} / ${totalSurveys}</strong>
+              <button class="btn btn-dark btn-xs" onclick="loadSurvey(state.surveyIndex + 1)">Next</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+              <button class="btn ${state.titleScreen ? 'btn-gold' : 'btn-purple'} btn-xs" onclick="toggleTitleScreen()">${state.titleScreen ? "Spin Open to Board" : "Spin to Title Logo"}</button>
+              <button class="btn btn-dark btn-xs" onclick="state.showPromptOnBoard=!state.showPromptOnBoard;broadcastState();">${state.showPromptOnBoard ? "Hide Prompt on TV" : "Show Prompt on TV"}</button>
+            </div>
+            <div class="pill-row" style="margin-bottom:8px;">
+              <button class="pill-btn ${state.multiplier===1 ? 'active' : ''}" style="padding:6px;" onclick="setMultiplier(1)">1x Single</button>
+              <button class="pill-btn ${state.multiplier===2 ? 'active' : ''}" style="padding:6px;" onclick="setMultiplier(2)">2x Double</button>
+              <button class="pill-btn ${state.multiplier===3 ? 'active' : ''}" style="padding:6px;" onclick="setMultiplier(3)">3x Triple</button>
+            </div>
+            <div style="font-size:0.92rem;font-weight:700;line-height:1.35;color:#f8fafc;background:#020617;padding:9px 10px;border-radius:8px;border:1px solid #1e293b;">
+              ${escapeHtml(survey.question)}
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px;">
+              <span style="font-size:0.78rem;color:#94a3b8;">Round Bank: <strong style="color:var(--gold);font-size:0.96rem;">${bank}</strong> ${state.roundAwarded ? "(Awarded)" : ""}</span>
+              <span style="font-size:0.74rem;color:#cbd5e1;">${escapeHtml(state.teams[0].name)}: ${state.teams[0].score} | ${escapeHtml(state.teams[1].name)}: ${state.teams[1].score}</span>
+            </div>
+          </div>
+
+          ${state.buzzersEnabled ? `
+            <div class="host-section">
+              <div class="host-section-title">Face-Off Buzzers</div>
+              ${state.buzzWinner ? `<div style="background:#14532d;border:1px solid #22c55e;border-radius:8px;padding:7px 9px;margin-bottom:7px;font-weight:800;font-size:0.84rem;">First Buzz: ${escapeHtml(state.buzzWinner.teamName)}</div>` : ""}
+              <div style="display:flex;gap:7px;">
+                <button class="btn ${state.buzzersOpen ? 'btn-emerald' : 'btn-blue'} btn-sm" style="flex:1;" onclick="toggleBuzzersOpen(true)">Open Buzzers</button>
+                <button class="btn btn-dark btn-sm" style="flex:1;" onclick="toggleBuzzersOpen(false)">Lock / Clear</button>
+              </div>
+            </div>` : ""}
+
+          <div class="host-section">
+            <div class="host-section-title">Tap Any Answer to Flip on Projector (${state.roundAwarded ? "Post-Round Reveal: No Points Added" : "Live Scoring"})</div>
+            ${(survey.answers || []).map((ans, i) => {
+              const isRev = !!(state.revealed && state.revealed[String(i)]);
+              return `
+                <button class="host-ans-btn ${isRev ? "revealed" : ""}" onclick="toggleAnswer(${i})">
+                  <span>${i + 1}. ${escapeHtml(ans.text)}</span>
+                  <span class="host-ans-pts">${ans.points}</span>
+                </button>`;
+            }).join("")}
+            <button class="btn btn-dark btn-xs" style="width:100%;margin-top:4px;" onclick="revealAllRemaining()">Reveal All Remaining Answers</button>
+          </div>
+
+          <div class="host-section">
+            <div class="host-section-title">Strikes (${state.strikes} / 3)</div>
+            <div style="display:grid;grid-template-columns:1.2fr 1fr 0.8fr;gap:6px;">
+              <button class="btn btn-red btn-sm" onclick="triggerStrike()">STRIKE (X)</button>
+              <button class="btn btn-red btn-sm" style="filter:hue-rotate(-10deg);" onclick="triggerStealMiss()">Steal Miss (1X)</button>
+              <button class="btn btn-dark btn-sm" onclick="clearStrikes()">Clear</button>
+            </div>
+          </div>
+
+          <div class="host-section">
+            <div class="host-section-title">Board Control & Award Round Bank</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+              <button class="btn ${state.controllingTeam===0 ? 'btn-gold' : 'btn-dark'} btn-xs" onclick="setControllingTeam(0)">${escapeHtml(state.teams[0].name)} Plays</button>
+              <button class="btn ${state.controllingTeam===1 ? 'btn-gold' : 'btn-dark'} btn-xs" onclick="setControllingTeam(1)">${escapeHtml(state.teams[1].name)} Plays</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <button class="btn btn-emerald btn-sm" onclick="awardBankToTeam(0)">Award ${bank} to ${escapeHtml(state.teams[0].name)}</button>
+              <button class="btn btn-emerald btn-sm" onclick="awardBankToTeam(1)">Award ${bank} to ${escapeHtml(state.teams[1].name)}</button>
+            </div>
+          </div>`;
+      } else if (hostTab === "fastmoney") {
+        const fm = state.fastMoney;
+        const pKey = fm.activePlayer === 1 ? "p1" : "p2";
+        const fmQs = pack.fastMoney || [];
+        bodyHtml = `
+          <div class="host-section">
+            <div class="host-section-title">Fast Money Projector Controls</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+              <button class="btn ${state.gamePhase==='fastmoney' ? 'btn-gold' : 'btn-blue'} btn-sm" onclick="switchGamePhase('fastmoney')">Show Fast Money TV</button>
+              <button class="btn ${state.gamePhase==='main' ? 'btn-gold' : 'btn-dark'} btn-sm" onclick="switchGamePhase('main')">Back to Main Board</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+              <button class="btn ${fm.activePlayer===1 ? 'btn-gold' : 'btn-dark'} btn-sm" onclick="setFmPlayer(1)">Player 1 (20s)</button>
+              <button class="btn ${fm.activePlayer===2 ? 'btn-gold' : 'btn-dark'} btn-sm" onclick="setFmPlayer(2)">Player 2 (25s)</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px;">
+              <button class="btn btn-emerald btn-xs" onclick="startFmTimer()">Start Timer</button>
+              <button class="btn btn-dark btn-xs" onclick="pauseFmTimer()">Pause</button>
+              <button class="btn btn-dark btn-xs" onclick="resetFmTimer(state.fastMoney.activePlayer===1 ? 20 : 25)">Reset</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <button class="btn ${fm.hideP1 ? 'btn-purple' : 'btn-dark'} btn-sm" onclick="state.fastMoney.hideP1=!state.fastMoney.hideP1;broadcastState();">${fm.hideP1 ? "Unhide P1 Column" : "Hide P1 Curtain"}</button>
+              <button class="btn btn-red btn-sm" onclick="triggerDuplicateBuzz()">UH-UH! Duplicate</button>
+            </div>
+          </div>
+
+          <div class="host-section">
+            <div class="host-section-title">Entering Answers for Player ${fm.activePlayer} (Total Shown: ${getFastMoneyTotal()} / 200)</div>
+            ${fmQs.map((qObj, i) => {
+              const slot = fm[pKey][i] || { text: "", points: 0, textShown: false, ptsShown: false };
+              return `
+                <div style="background:#020617;border:1px solid #1e293b;border-radius:9px;padding:9px;margin-bottom:9px;">
+                  <div style="font-size:0.8rem;font-weight:800;color:#f8fafc;margin-bottom:4px;">Q${i+1}: ${escapeHtml(qObj.question)}</div>
+                  <div class="fm-chip-row">
+                    ${(qObj.answers || []).map((a, aIdx) => `
+                      <button class="fm-chip" onclick="pickFmChip('${pKey}', ${i}, ${aIdx})">${escapeHtml(a.text)} (${a.points})</button>
+                    `).join("")}
+                    <button class="fm-chip" style="border-color:#ef4444;color:#fca5a5;" onclick="setFmSlotData('${pKey}', ${i}, document.getElementById('fm-txt-${pKey}-${i}').value || 'No Match', 0)">0 pts</button>
+                  </div>
+                  <div style="display:flex;gap:6px;margin-bottom:6px;">
+                    <input id="fm-txt-${pKey}-${i}" class="text-input" style="padding:6px 8px;font-size:0.82rem;" placeholder="Type player's answer..." value="${escapeHtml(slot.text)}" onchange="setFmSlotData('${pKey}', ${i}, this.value, state.fastMoney['${pKey}'][${i}].points)" />
+                    <input type="number" class="text-input" style="width:68px;padding:6px;text-align:center;font-size:0.82rem;color:var(--gold);" value="${slot.points}" onchange="setFmSlotData('${pKey}', ${i}, state.fastMoney['${pKey}'][${i}].text, this.value)" />
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                    <button class="btn ${slot.textShown ? 'btn-emerald' : 'btn-blue'} btn-xs" onclick="revealFmText('${pKey}', ${i})">${slot.textShown ? "Text Shown" : "Show Text"}</button>
+                    <button class="btn ${slot.ptsShown ? 'btn-gold' : 'btn-dark'} btn-xs" onclick="revealFmPoints('${pKey}', ${i})">${slot.ptsShown ? "Points Shown" : "Show Points"}</button>
+                  </div>
+                </div>`;
+            }).join("")}
+            <button class="btn btn-red btn-sm" style="width:100%;" onclick="resetFastMoney()">Reset Fast Money Board</button>
+          </div>`;
+      } else if (hostTab === "packs") {
+        bodyHtml = `
+          <div class="host-section">
+            <div class="host-section-title">6 Built-In Survey Packs (90 Surveys Total)</div>
+            ${allPacks.map(p => `
+              <button class="btn ${state.packId===p.id ? 'btn-gold' : 'btn-dark'}" style="width:100%;justify-content:space-between;margin-bottom:7px;text-align:left;" onclick="selectPack('${escapeHtml(p.id)}')">
+                <span>${escapeHtml(p.title)}</span>
+                <span style="font-size:0.72rem;opacity:0.82;">${state.packId===p.id ? "ACTIVE" : (p.main.length + " + 5 FM")}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="host-section">
+            <div class="host-section-title">Jump to Any Survey in "${escapeHtml(pack.title)}"</div>
+            <div style="max-height:210px;overflow-y:auto;">
+              ${(pack.main || []).map((s, idx) => `
+                <button class="btn ${state.surveyIndex===idx && state.gamePhase==='main' ? 'btn-blue' : 'btn-dark'} btn-xs" style="width:100%;justify-content:flex-start;margin-bottom:5px;text-align:left;" onclick="loadSurvey(${idx});hostTab='play';renderAll();">
+                  <strong>#${idx+1} (${s.multiplier}x):</strong>&nbsp;${escapeHtml(s.question.slice(0, 48))}${s.question.length > 48 ? "..." : ""}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="host-section">
+            <div class="host-section-title">Custom CSV & Match Reset</div>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <button class="btn btn-blue btn-sm" onclick="triggerCsvUpload()">Upload Custom CSV Pack</button>
+              <button class="btn btn-dark btn-sm" onclick="downloadBlankTemplate()">Download Blank CSV Template</button>
+              <button class="btn btn-red btn-sm" onclick="resetMatchScores()">Reset Match Scores to 0</button>
+            </div>
+          </div>`;
+      } else if (hostTab === "settings") {
+        bodyHtml = `
+          <div class="host-section">
+            <div class="host-section-title">Visual Theme</div>
+            <div class="pill-row">
+              <button class="pill-btn ${state.theme==='classic' ? 'active' : ''}" onclick="setTheme('classic')">Classic 1976</button>
+              <button class="pill-btn ${state.theme==='christmas' ? 'active' : ''}" onclick="setTheme('christmas')">Christmas</button>
+            </div>
+          </div>
+          <div class="host-section">
+            <div class="host-section-title">Edit Family / Team Names & Scores</div>
+            ${state.teams.map((t, i) => `
+              <div style="background:#1e293b;border-radius:8px;padding:9px;margin-bottom:8px;">
+                <input class="text-input" style="margin-bottom:6px;padding:7px 9px;" value="${escapeHtml(t.name)}" onchange="updateTeamName(${i}, this.value)" />
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <button class="btn btn-red btn-xs" onclick="adjustScore(${i}, -50)">-50</button>
+                  <input type="number" class="text-input" style="text-align:center;color:var(--gold);padding:6px;" value="${t.score}" onchange="setTeamScore(${i}, this.value)" />
+                  <button class="btn btn-emerald btn-xs" onclick="adjustScore(${i}, 50)">+50</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="host-section">
+            <div class="host-section-title">Game Rules & Audio</div>
+            <div class="toggle-row">
+              <span>Enable Player Device Buzzers</span>
+              <label class="switch">
+                <input type="checkbox" ${state.buzzersEnabled ? "checked" : ""} onchange="state.buzzersEnabled=this.checked;if(!this.checked){state.buzzersOpen=false;state.buzzWinner=null;clearBuzzNode();}broadcastState();" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <span>Sound Effects & Music</span>
+              <label class="switch">
+                <input type="checkbox" ${soundEnabled ? "checked" : ""} onchange="soundEnabled=this.checked;if(!soundEnabled)stopThemeMusic();renderAll();" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px;">
+              <button class="btn btn-blue btn-xs" onclick="broadcastState('themeStart')">Play Theme Song</button>
+              <button class="btn btn-dark btn-xs" onclick="broadcastState('themeStop')">Stop Theme</button>
+            </div>
+            <button class="btn btn-dark btn-xs" style="width:100%;margin-top:7px;" onclick="document.getElementById('mp3-file-input').click()">Load Local MP3 Theme</button>
+          </div>
+          <div class="host-section">
+            <div class="host-section-title">Room & Cloud Sync</div>
+            <div style="font-size:0.8rem;color:#cbd5e1;margin-bottom:8px;">
+              Room: <strong style="color:var(--gold);">${escapeHtml(roomCode)}</strong> | Status: <strong>${cloudConnected ? "Firebase Cloud" : "Local Offline"}</strong>
+            </div>
+            <button class="btn btn-dark btn-sm" style="width:100%;" onclick="openFirebaseModal()">Cloud Sync Setup</button>
+          </div>`;
+      }
+
+      container.innerHTML = `
+        <div class="host-shell">
+          <div class="host-header">
+            <div>
+              <strong style="color:var(--gold);font-family:var(--font-display);font-size:1.18rem;letter-spacing:1.5px;">FEUD HOST</strong>
+              <span style="margin-left:6px;font-size:0.72rem;background:#1e293b;padding:2px 6px;border-radius:4px;color:#cbd5e1;">${escapeHtml(roomCode)}</span>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <span style="font-size:0.68rem;color:${cloudConnected ? '#4ade80' : '#fbbf24'};font-weight:800;">${cloudConnected ? "CLOUD" : "LOCAL"}</span>
+              ${currentMode === "host" ? `<button class="btn btn-dark btn-xs" onclick="goHome()">Hub</button>` : ""}
+            </div>
+          </div>
+          <div class="host-tabs">
+            <button class="host-tab-btn ${hostTab==='play' ? 'active' : ''}" onclick="hostTab='play';renderAll();">Play</button>
+            <button class="host-tab-btn ${hostTab==='fastmoney' ? 'active' : ''}" onclick="hostTab='fastmoney';renderAll();">Fast $</button>
+            <button class="host-tab-btn ${hostTab==='packs' ? 'active' : ''}" onclick="hostTab='packs';renderAll();">Packs</button>
+            <button class="host-tab-btn ${hostTab==='settings' ? 'active' : ''}" onclick="hostTab='settings';renderAll();">Settings</button>
+          </div>
+          <div class="host-body">${bodyHtml}</div>
+        </div>`;
+    }
+
+    function renderBuzzerView() {
+      document.getElementById("buzzer-room-label").textContent = roomCode;
+      const sel = document.getElementById("buzzer-team-select");
+      const prevVal = sel.value || "0";
+      sel.innerHTML = state.teams.map((t, i) => `<option value="${i}">${escapeHtml(t.name)} (${t.score} pts)</option>`).join("");
+      sel.value = prevVal;
+
+      const btn = document.getElementById("big-buzz-btn");
+      const msg = document.getElementById("buzzer-status-text");
+      const myTeam = parseInt(sel.value, 10) || 0;
+
+      btn.classList.remove("won");
+      if (!state.buzzersEnabled) {
+        btn.disabled = true;
+        btn.textContent = "OFF";
+        msg.textContent = "Device buzzers are turned off. Raise your hand or use tabletop buzzers!";
+      } else if (state.buzzWinner) {
+        btn.disabled = true;
+        if (state.buzzWinner.teamIndex === myTeam) {
+          btn.classList.add("won");
+          btn.textContent = "FIRST!";
+          msg.textContent = "Your team buzzed in first!";
+        } else {
+          btn.textContent = "LOCKED";
+          msg.textContent = state.buzzWinner.teamName + " buzzed in first.";
+        }
+      } else if (state.buzzersOpen) {
+        btn.disabled = false;
+        btn.textContent = "BUZZ!";
+        msg.textContent = "Face-Off is LIVE! Tap now!";
+      } else {
+        btn.disabled = true;
+        btn.textContent = "WAIT";
+        msg.textContent = "Waiting for host to open Face-Off buzzers...";
+      }
+    }
+
+    /* ================= HELPERS & MODALS ================= */
+    function updateTeamName(i, val) { state.teams[i].name = val.trim() || ("Family " + (i + 1)); broadcastState(); }
+    function setTeamScore(i, val) { state.teams[i].score = parseInt(val, 10) || 0; broadcastState(); }
+    function adjustScore(i, delta) { state.teams[i].score += delta; broadcastState(); }
+    function resetMatchScores() {
+      state.teams.forEach(t => t.score = 0);
+      state.revealed = {};
+      state.strikes = 0;
+      state.roundAwarded = false;
+      broadcastState();
+      showToast("Scores reset to 0");
+    }
+    function toggleSound() { soundEnabled = !soundEnabled; if (!soundEnabled) stopThemeMusic(); renderAll(); }
+    function toggleThemeMusic() {
+      if (themePlaying) stopThemeMusic();
+      else startThemeMusic();
+      renderAll();
+    }
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+
+    function rollRoomCode() {
+      roomCode = randomRoomCode();
+      document.getElementById("hub-room-input").value = roomCode;
+      initSyncForRoom(roomCode);
+    }
+
+    function launchMode(mode) {
+      const entered = document.getElementById("hub-room-input").value.trim().toUpperCase();
+      if (entered) roomCode = entered;
+      initSyncForRoom(roomCode);
+      currentMode = mode;
+      ["view-hub", "view-board", "view-host", "view-split", "view-buzzer"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById("view-" + mode).classList.remove("hidden");
+      renderAll();
+    }
+
+    function goHome() {
+      stopThemeMusic();
+      currentMode = "hub";
+      ["view-hub", "view-board", "view-host", "view-split", "view-buzzer"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById("view-hub").classList.remove("hidden");
+      renderAll();
+    }
+
+    function promptHostLaunch() {
+      document.getElementById("pin-input").value = "";
+      document.getElementById("pin-error").textContent = "";
+      document.getElementById("pin-modal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("pin-input").focus(), 60);
+    }
+    function closePinModal() { document.getElementById("pin-modal").classList.add("hidden"); }
+    function submitPin() {
+      if (document.getElementById("pin-input").value.trim() === String(APP_CONFIG.hostPin)) {
+        closePinModal();
+        launchMode("host");
+      } else {
+        document.getElementById("pin-error").textContent = "Incorrect passcode. Try again.";
+      }
+    }
+
+    function openFirebaseModal() {
+      const saved = getSavedFirebaseConfig();
+      document.getElementById("firebase-json-input").value = saved ? JSON.stringify(saved, null, 2) : "";
+      document.getElementById("firebase-modal-msg").textContent = "";
+      document.getElementById("firebase-modal").classList.remove("hidden");
+    }
+    function closeFirebaseModal() { document.getElementById("firebase-modal").classList.add("hidden"); }
+    function saveFirebaseConfig() {
+      const raw = document.getElementById("firebase-json-input").value.trim();
+      const msg = document.getElementById("firebase-modal-msg");
+      if (!raw) { clearFirebaseConfig(); return; }
+      try {
+        let cleaned = raw
+          .replace(/\/\/.*$/gm, "")
+          .replace(/const\s+firebaseConfig\s*=\s*/i, "")
+          .replace(/;\s*$/, "")
+          .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+          .replace(/'/g, '"')
+          .replace(/,\s*}/g, "}");
+        const parsed = JSON.parse(cleaned);
+        if (!parsed.databaseURL) {
+          msg.style.color = "#f87171";
+          msg.textContent = "Missing databaseURL field.";
+          return;
+        }
+        localStorage.setItem("feud_firebase_config", JSON.stringify(parsed));
+        msg.style.color = "#86efac";
+        msg.textContent = "Saved! Reconnecting...";
+        setTimeout(() => location.reload(), 650);
+      } catch (e) {
+        msg.style.color = "#f87171";
+        msg.textContent = "Invalid format. Paste the firebaseConfig { ... } block.";
+      }
+    }
+    function clearFirebaseConfig() {
+      localStorage.removeItem("feud_firebase_config");
+      showToast("Switched to Local Offline Mode");
+      setTimeout(() => location.reload(), 450);
+    }
+
+    function populatePackDropdown() {
+      const sel = document.getElementById("hub-pack-select");
+      if (!sel) return;
+      sel.innerHTML = allPacks.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.title)} (${p.main.length} Surveys + Fast Money)</option>`).join("");
+      sel.value = state.packId;
+    }
+
+    /* ================= REPO AUDIO FILES (BELL, BUZZER, THEME) ================= */
+    const SFX_GOOD_URI = "family-feud-good-answer.mp3";
+    const SFX_WRONG_URI = "family-feud-wrong-answer-buzzer.mp3";
+    const THEME_AUDIO_URI = "Family Feud Theme Song.m4a";
+
+    /* ================= BOOT ================= */
+    (function boot() {
+      document.getElementById("hub-snow").innerHTML = buildSnowflakesHtml();
+      populatePackDropdown();
+      const params = new URLSearchParams(location.search);
+      const urlRoom = params.get("room");
+      const urlMode = params.get("mode");
+      const urlTheme = params.get("theme");
+      if (urlRoom) roomCode = urlRoom.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4) || roomCode;
+      if (urlTheme === "christmas") state.theme = "christmas";
+      document.getElementById("hub-room-input").value = roomCode;
+      document.getElementById("hub-room-input").addEventListener("input", (e) => {
+        e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4);
+      });
+      initSyncForRoom(roomCode);
+      if (urlMode && ["board", "split", "buzzer"].includes(urlMode)) {
+        launchMode(urlMode);
+      } else if (urlMode === "host") {
+        promptHostLaunch();
+      }
+    })();
+  </script>
+</body>
+</html>
